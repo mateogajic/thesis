@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+
+\input{preamble}
+
+\title{Mejora de la emisión y extracción de fotones únicos en quantum dots de AlGaSb mediante estructuras bullseye y reflectores DBR}
+\author{Mateo Gajic Sales}
+\date{March 2026}
+
+\begin{document}
+
+% Guardar el estilo «plain» definido en el preámbulo y hacer que,
+% durante las páginas preliminares, tampoco muestre número de página.
+\makeatletter
+\let\TFGoriginalplain\ps@plain
+\let\ps@plain\ps@empty
+\makeatother
+
+\frontmatter
+\pagestyle{empty}
+
+\clearpage
+\input{Contents/00-procedures/resumen}
+
+% \newgeometry cambia de página por sí mismo.
+\newgeometry{
+  inner=3cm,
+  outer=3cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  includeheadfoot
+}
+\input{Contents/00-procedures/resumen_ejecutivo}
+\restoregeometry % También cambia de página.
+
+% Permitir que Acknowledgements empiece en la siguiente página
+% disponible, sin insertar una página en blanco para buscar la impar.
+\begingroup
+\let\cleardoublepage\clearpage
+\input{Contents/00-procedures/agradecimientos}
+\endgroup
+
+\cleardoublepage
+\tableofcontents
+\listoffigures
+\clearpage
+\listoftables
+\input{Contents/00-procedures/siglas}
+
+\mainmatter
+
+% Recuperar el estilo de la primera página de cada capítulo.
+\makeatletter
+\let\ps@plain\TFGoriginalplain
+\makeatother
+\pagestyle{fancy}
+
+\FloatBarrier
+\chapter{Introduction}\label{ch:introduction}
+\input{Contents/01-introduction}
+
+\chapter{Objectives}\label{ch:objectives}
+\input{Contents/02-objectives}
+
+\chapter{Theoretical Background}\label{ch:theory}
+\input{Contents/03-theoretical_background_v1}
+
+\chapter{Methods}\label{ch:methods}
+\input{Contents/04-methods}
+
+\chapter{Results}\label{ch:results}
+\input{Contents/05-results-def}
+
+\chapter[Discussion]{Discussion}\label{ch:discussion}
+\input{Contents/07-discussion}
+
+\chapter{Conclusion and future work}\label{ch:conclusion}
+\input{Contents/08-conclusion_and_future_work}
+
+\pagestyle{plain}
+\printbibliography[
+  heading=firstlevel,
+  title={Bibliography}
+]
+\label{sec:biblio}
+
+\input{Appendix/appendix}
+
+\end{document}
