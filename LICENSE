@@ -1,0 +1,23 @@
+Copyright (c) 2026 Mateo Gajic Sales
+
+Unless otherwise stated in NOTICE.md, the original content of this repository
+-- the text of the thesis, its figures and tables, the TikZ figure sources and
+the LaTeX/latexmk configuration written by the author -- is licensed under the
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+License (CC BY-NC-ND 4.0).
+
+  Summary:      https://creativecommons.org/licenses/by-nc-nd/4.0/
+  Legal code:   https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  Full text:    LICENSE-CC-BY-NC-ND-4.0.txt (in this repository)
+
+In plain terms, you may read and share this work, as long as you give
+appropriate credit, do not use it for commercial purposes, and do not
+distribute modified versions of it. This summary is not a substitute for the
+license text; if they differ, the license text prevails.
+
+Third-party material (institutional logos, the United Nations SDG image, the
+official ETSIT-UPV template elements, and the adapted Yee-grid figure) is NOT
+covered by this license. See NOTICE.md.
+
+Bibliographic references are cited as scholarly references only; the cited
+works remain the property of their respective authors and publishers.
