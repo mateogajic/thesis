@@ -1,0 +1,771 @@
+Following the optimization protocol described in \cref{sec:optimization_protocol}, this chapter presents the results of each stage of the design. Each geometric parameter is first studied through individual sweeps (\cref{sec:results_single}); the resulting configuration is then refined by sweeping coupled pairs of parameters simultaneously (\cref{sec:results_double}); and finally the \gls{dbr} is introduced and optimized (\cref{sec:results_dbr}). The evolution of the \gls{ee} across all three stages is collected in \cref{tab:results_summary}.
+
+
+% =====================================================================
+
+\section{Single-parameter sweeps}
+\label{sec:results_single}
+\phantomsection\label{RE2.2:1}
+
+The first stage of the optimization consisted of varying each geometrical parameter individually while keeping the remaining parameters fixed at their reference values. Each parameter was explored following a coarse-to-fine strategy: a broad sweep first identified the region containing the maximum, after which one or more progressively finer sweeps were performed to resolve its position. This procedure provides an initial
+estimate of the sensitivity of the \gls{ee} to each parameter, although it does not account for coupling between them.
+
+% --------------------------------------------------------------------
+\subsection{Period}
+\label{subsec:single-period}
+
+The period $P$ determines the phase accumulated by the radially propagating mode between consecutive rings. It therefore governs the radial Bragg condition and the phase matching between the guided field and the vertically radiated field. Efficient out-coupling is expected only within a limited range of periods for which the contributions scattered by successive rings interfere constructively.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/P_500to2000incr01.pdf}
+        \caption{Coarse sweep.}
+        \label{fig:scan_P1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/P_1030to1090incr00075.pdf}
+        \caption{Fine sweep around the selected maximum.}
+        \label{fig:scan_P2}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the ring period $P$: (\subref{fig:scan_P1}) coarse sweep over the complete range and (\subref{fig:scan_P2}) fine sweep around the selected maximum.}
+    \label{fig:scan_P_group}
+\end{figure}
+
+The broad scan in \cref{fig:scan_P1} reveals a resonant dependence of the \gls{ee} on $P$, confirming that the phase relation between successive rings is a critical design condition. The narrower scan in \cref{fig:scan_P2} resolves the selected maximum and provides the period used in the initial candidate geometry. The fine sweep in
+\cref{fig:scan_P2} locates the individual optimal value at
+$P=\SI{1.052}{\micro\meter}$, for which the \gls{ee} reaches \SI{24.15}{\percent}.
+
+% --------------------------------------------------------------------
+\subsection{Fill factor}
+\label{subsec:single-ff}
+
+The \gls{ff} determines the relative widths of the semiconductor and etched regions within each period. It consequently modifies the effective refractive index, the strength of the index modulation and the fraction of the guided field scattered by each ring. Values close to either limiting case reduce the useful periodic modulation or disrupt the modal confinement, so an intermediate optimum is expected.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/FF_01to1incr01.pdf}
+        \caption{Coarse sweep, $\mathrm{FF}\in[0.1,1.0]$.}
+        \label{fig:scan_FF1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/FF_044to054incr001.pdf}
+        \caption{Fine sweep, $\mathrm{FF}\in[0.44,0.54]$.}
+        \label{fig:scan_FF3}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the \gls{ff}: (\subref{fig:scan_FF1}) coarse sweep and (\subref{fig:scan_FF3}) fine sweep around the maximum.}
+    \label{fig:scan_FF_group}
+\end{figure}
+
+The scans in \cref{fig:scan_FF_group} locate the individual optimum at $\mathrm{FF}=0.50$. This value represents a balance between preserving the guided mode in the semiconductor and providing sufficient periodic index modulation to redirect it out of the plane.
+
+% --------------------------------------------------------------------
+\subsection{Etching depth}
+\label{subsec:single-ed}
+
+The etching depth $ED$ determines the vertical extent of the refractive index modulation introduced by the rings. A shallow etch interacts only weakly with the guided field, whereas increasing $ED$ strengthens the perturbation and modifies the vertical modal profile. Beyond the optimum, a deeper etch can redistribute power towards undesired radiation or guided channels instead of increasing the collected contribution.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/ED_0to05incr005.pdf}
+        \caption{Coarse sweep,$ED\in\SIrange{0}{0.5}{\micro\meter}$.}
+        \label{fig:scan_ED1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/ED_045to085incr01_QDfx.pdf}
+        \caption{$ED\in[0.45,0.85]\,\si{\micro\meter}$.}
+        \label{fig:scan_ED2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/ED_05to06incr001_QDfx.pdf}
+        \caption{Fine sweep, $ED\in[0.5,0.6]\,\si{\micro\meter}$.}
+        \label{fig:scan_ED3}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the etching depth $ED$, from the initial coarse scan to the final fine sweep around the maximum.}
+    \label{fig:scan_ED_group}
+\end{figure}
+
+The successive sweeps in \cref{fig:scan_ED_group} locate the individual optimum at $ED=\SI{0.52}{\micro\meter}$. The presence of a maximum at an intermediate depth confirms that increasing the strength of the grating perturbation does not monotonically increase the collected power.
+
+% --------------------------------------------------------------------
+\subsection{Central-disk diameter}
+\label{subsec:single-dc}
+
+The central disk separates the emitter from the first etched ring. Its diameter $D_c$ determines the phase accumulated by the field before it reaches the radial grating and therefore controls whether the field scattered by the innermost rings interferes constructively with the emission from the central region.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/Dc_100to500incr005_vDPM.pdf}
+        \caption{$D_c\in\SIrange{0.1}{0.5}{\micro\meter}$.}
+        \label{fig:scan_Dc1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/Dc_500to1000incr005_vDPM.pdf}
+        \caption{$D_c\in\SIrange{0.5}{1.0}{\micro\meter}$.}
+        \label{fig:scan_Dc2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/Dc_500to600incr0005_vDPM.pdf}
+        \caption{Fine sweep,$D_c\in\SIrange{0.50}{0.60}{\micro\meter}$.}
+        \label{fig:scan_Dc3}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the central-disk diameter $D_c$ over successively narrower ranges.}
+    \label{fig:scan_Dc_group}
+\end{figure}
+
+The variation observed in \cref{fig:scan_Dc_group} reflects the change in the phase with which the field reaches the first ring. The final scan resolves the maximum selected for the initial configuration at $D_c=\SI{0.53}{\micro\meter}$. This value must subsequently be considered together with $P$, since both parameters contribute to the same radial phase-matching condition.
+
+% --------------------------------------------------------------------
+\subsection{Vertical position of the \gls{qd}}
+\label{subsec:single-zqd}
+
+The vertical position $z_{\mathrm{QD}}$ determines the overlap between the dipole and the vertical field profile supported by the \ce{AlGaSb} layer. Maximum coupling is expected when the emitter lies close to an antinode of the relevant optical mode.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/ZQd_0to052incr0052.pdf}
+        \caption{Coarse sweep, $z_{\mathrm{QD}}\in\SIrange{0}{0.52}{\micro\meter}$.}
+        \label{fig:scan_ZQD1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/1D-scan-big/ZQd_02to04incr002.pdf}
+        \caption{Fine sweep, $z_{\mathrm{QD}}\in\SIrange{0.20}{0.40}{\micro\meter}$.}
+        \label{fig:scan_ZQD2}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the vertical position $z_{\mathrm{QD}}$ of the \gls{qd}.}
+    \label{fig:scan_ZQD_group}
+\end{figure}
+
+The scans in \cref{fig:scan_ZQD_group} locate the individual optimum at $z_{\mathrm{QD}}=\SI{0.30}{\micro\meter}$. The dependence on $z_{\mathrm{QD}}$ also anticipates its coupling to $ED$, since changing the etching depth modifies the modal profile relative to which the emitter is positioned.
+
+% --------------------------------------------------------------------
+\subsection{Initial optimized configuration}
+\label{sec:opt_config1D}
+
+The individual optimum values were combined to construct the first approximation to an optimized geometry. Its parameters are summarized in \cref{tab:initial_optimized_configuration}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Parameter} & \textbf{Symbol} & \textbf{Selected value} \\
+        \hline
+        Period & $P$ & $\SI{1.052}{\micro\meter}$ \\
+        Fill factor & $\mathrm{FF}$ & $0.50$ \\
+        Etching depth & $ED$ & $\SI{0.52}{\micro\meter}$ \\
+        Central-disk diameter & $D_c$ &
+        $\SI{0.53}{\micro\meter}$ \\
+        Vertical position of the \gls{qd} & $z_{\mathrm{QD}}$ &
+        $\SI{0.30}{\micro\meter}$ \\
+        \hline
+    \end{tabular}
+    \caption{Initial optimized configuration obtained from the single-parameter sweeps.}
+    \label{tab:initial_optimized_configuration}
+\end{table}
+
+When these values are combined in a single geometry, the resulting \gls{ee} is \SI{26.16}{\percent}. This configuration constitutes the baseline for the coupled sweeps presented in
+\cref{sec:results_double}. Its performance should not be interpreted as the optimum of the complete parameter space, since each value was selected while the remaining parameters were held fixed.
+
+% --------------------------------------------------------------------
+\subsection{Collection aperture and spectral response}
+
+Once the initial geometry had been established, its response to the collection aperture and emission wavelength was evaluated.
+
+The \gls{na} characterizes the acceptance cone of the collection optics. As shown in \cref{fig:scan_NA1}, increasing it enlarges the region over which the emitted power is integrated and therefore increases the collected fraction. The curve tends towards saturation once the dominant radiation lobe is contained within the collection cone.
+
+
+\begin{figure}[htb]
+    \centering
+    \captionsetup{font=small}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/1D-scan-big/NA_0.1to0.7incr01.pdf}
+        \captionof{figure}{\Gls{ee} as a function of the collection \gls{na} for the initial optimized geometry.}
+    \label{fig:scan_NA1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/1D-scan-big/Lambda_05to2incr015.pdf}
+        \captionof{figure}{Spectral response of the initial optimized geometry: \gls{ee} as a function of the emission wavelength.}
+        \label{fig:scan_WL1}
+    \end{minipage}
+\end{figure}
+This result characterizes the compatibility of the emitted field with different collection optics and provides context for the reference $\mathrm{NA}=0.4$ adopted as the figure of merit throughout the optimization, as introduced in \cref{sec:na_farfield}.
+
+Finally, the emission wavelength was swept while keeping the geometry fixed. The spectral response in \cref{fig:scan_WL1} shows the wavelength range over which the bullseye maintains enhanced extraction around \SI{1.55}{\micro\meter}.
+
+
+
+The width of the resonance quantifies the tolerance of the design to variations in the emission wavelength of different \glspl{qd}. A broad response is particularly advantageous for the present platform because the bullseye can maintain a high collected power even when the emission line does not coincide exactly with the nominal $\SI{1.55}{\micro\meter}$ design wavelength.
+
+\FloatBarrier
+
+% =====================================================================
+\section{Double-parameter sweeps}
+\label{sec:results_double}
+\phantomsection\label{RE2.2:2}
+
+
+The individual sweeps discussed in the previous section treat each geometrical parameter as independent. However, several parameters act on the same optical mechanisms and their optimal values may therefore depend on one another. To identify these couplings and progressively refine the design, selected pairs were swept simultaneously. After each stage, the reference geometry was updated before proceeding with the following sweep.
+Consequently, the results are presented in the same order in which the optimization was carried out.
+
+The first two-dimensional sweep explored the period $P$ and the \gls{ff}. As discussed individually in \cref{subsec:single-period,subsec:single-ff}, both parameters modify the radial phase-matching condition. Their simultaneous optimization is shown in \cref{fig:pxff-initial}, and is therefore required to determine how the period satisfying the Bragg condition shifts with the \gls{ff}.
+
+A first coupled sweep of the etching depth $ED$ and the vertical position of the \gls{qd}, $z_{\mathrm{QD}}$, was subsequently performed, as seen in \cref{fig:edxzqd-initial}. The individual results in \cref{subsec:single-ed,subsec:single-zqd} anticipate this coupling: changing $ED$ modifies the vertical modal profile relative to which the emitter is positioned.
+
+\begin{figure}[htbp]
+    \centering
+    \captionsetup{font=small}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim=0 0 0 6.03mm, clip]{Figures/2D-scan/P_vs_FF_v0.pdf}
+        \captionof{figure}{Initial $P\times\gls{ff}$ sweep.}
+        \label{fig:pxff-initial}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim=0 0 0 6.03mm, clip]{Figures/2D-scan/ED_vs_Z_QD_v0.pdf}
+        \captionof{figure}{Initial $ED\times z_{\mathrm{QD}}$ sweep.}
+        \label{fig:edxzqd-initial}
+    \end{minipage}
+\end{figure}
+
+The central-disk diameter $D_c$ was then swept together with $P$. Since both parameters control the radial phase accumulation described in \cref{subsec:single-period,subsec:single-dc}, their simultaneous variation makes it possible to align the central resonance with the radial Bragg condition.
+
+\begin{figure}[htb]
+    \centering
+    \captionsetup{font=small}
+    \includegraphics[width=0.58\linewidth, trim=0 0 0 6.03mm, clip]{Figures/2D-scan/P_vs_D_C.pdf}
+    \caption{Two-dimensional sweep of the period $P$ and the central-disk diameter $D_c$.}
+    \label{fig:pxdc}
+\end{figure}
+
+After updating the reference geometry with the information obtained from \cref{fig:pxff-initial,fig:edxzqd-initial,fig:pxdc}, the two most relevant coupled sweeps were repeated. This second iteration is necessary because the optimum of one parameter pair may shift when the remaining geometrical parameters are modified.
+
+The results corresponding to the fine two-dimensional sweep of P and FF are shown in \cref{fig:pxff-refined}. The joint optimal values are
+
+\begin{equation}
+    \left(P,\mathrm{FF}\right) = \left(\SI{1.07}{\micro\meter},0.45\right).
+    \label{eq:pxff-refined-optimum}
+\end{equation}
+
+The refined sweep shifts the optimum from $P=\SI{1.052}{\micro\meter}$ and $\mathrm{FF}=0.50$ to $P=\SI{1.07}{\micro\meter}$ and $\mathrm{FF}=0.45$. Although the optimal period changes only slightly, the shift of the optimum in the two-parameter sweep compared to a single-parameter sweep shows that $P$ and \gls{ff} are coupled and should not be optimized independently.
+
+Finally, the $ED\times z_{\mathrm{QD}}$ sweep was repeated using the updated in-plane geometry.
+
+\begin{figure}[htbp]
+    \centering
+    \captionsetup{font=small}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim=0 0 0 6.03mm, clip]{Figures/2D-scan/P_vs_FF_v1.pdf}
+        \caption{Refined two-dimensional sweep of the period $P$ and the \gls{ff}.}
+\label{fig:pxff-refined}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth, trim=0 0 0 6.03mm, clip]{Figures/2D-scan/ED_vs_Z_QD_v1.pdf}
+        \captionof{figure}{Refined $ED\times z_{\mathrm{QD}}$ sweep.}
+    \label{fig:edxzqd-refined}
+    \end{minipage}
+\end{figure}
+
+The refined optimum is located at
+
+\begin{equation}
+    \left(ED,z_{\mathrm{QD}}\right) = \left( \SI{0.66}{\micro\meter}, \SI{0.38}{\micro\meter} \right),
+    \label{eq:edxzqd-refined-optimum}
+\end{equation}
+
+which again differs from the individual optima $ED=\SI{0.52}{\micro\meter}$ and $z_{\mathrm{QD}}=\SI{0.30}{\micro\meter}$. This displacement confirms that the optimal emitter position cannot be selected independently from the vertical geometry of the bullseye.
+
+The shifts in both joint optimal values provide numerical evidence that the geometrical parameters are interdependent. The single-parameter sweeps provide a useful starting point, but the coupled sweeps are required to locate a more efficient region of the parameter space.
+
+\subsection{Final configuration}
+\label{sec:results_refined}
+
+The parameters selected from the coupled sweeps are summarized in \cref{tab:refined_optimized_configuration}. The central-disk diameter remains at the value selected from the preceding sweeps, while the period, \gls{ff}, etching depth and vertical position of the \gls{qd} are updated using the refined maps.
+
+\begin{table}[htb]
+    \centering
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Parameter} & \textbf{Symbol} & \textbf{Selected value} \\
+        \hline
+        Period & $P$ & \SI{1.07}{\micro\meter} \\
+        Fill factor & $\mathrm{FF}$ & $0.45$ \\
+        Etching depth & $ED$ & \SI{0.66}{\micro\meter} \\
+        Central-disk diameter & $D_c$ & \SI{0.52}{\micro\meter} \\
+        Vertical position of the \gls{qd} & $z_{\mathrm{QD}}$ & \SI{0.38}{\micro\meter} \\
+        \hline
+    \end{tabular}
+    \caption{Refined configuration obtained from the double-parameter sweeps.}
+    \label{tab:refined_optimized_configuration}
+\end{table}
+
+When combined in a single geometry, these values produce an \gls{ee} of \SI{34.47}{\percent}, compared with \SI{26.16}{\percent} for the configuration obtained from the individual sweeps. The improvement of more than eight percentage points is achieved solely by accounting for the interaction between geometrical parameters and establishes the refined geometry as the reference configuration for the subsequent \gls{dbr} optimization.
+
+\FloatBarrier
+
+% =====================================================================
+\section{Impact of the \gls{dbr}}
+\label{sec:results_dbr}
+\phantomsection\label{RE2.2:3}
+
+A \gls{dbr} was added below the active layer to redirect the downward-emitted photons towards the collection side. The optimization was performed sequentially, beginning with the spacer height, followed by the thicknesses of the two constituent layers and the number of layer pairs. The response of the resulting structure to the collection \gls{na} and emission wavelength was subsequently evaluated.
+
+The spacer height $H_{\mathrm{sub}}$ controls the phase accumulated by the reflected field before it returns to the emitter. Constructive interference with the directly upward-emitted field is therefore obtained only at specific spacer thicknesses.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/DBR-scan/opt_Hsub_v4.pdf}
+        \caption{Coarse sweep, $H_{\mathrm{sub}}\in\SIrange{0.4}{1.4}{\micro\meter}$.}
+        \label{fig:dbr_scan_Hsub1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/DBR-scan/opt_Hsub_v5.pdf}
+        \caption{Fine sweep, $H_{\mathrm{sub}}\in\SIrange{0.5}{0.6}{\micro\meter}$.}
+        \label{fig:dbr_scan_Hsub2}
+    \end{subfigure}
+    \caption{\Gls{ee} as a function of the spacer height $H_{\mathrm{sub}}$: (\subref{fig:dbr_scan_Hsub1}) coarse sweep and (\subref{fig:dbr_scan_Hsub2}) fine sweep around the selected maximum.}
+    \label{fig:dbr_scan_Hsub_group}
+\end{figure}
+
+The sweeps in \cref{fig:dbr_scan_Hsub_group} locate the optimum at $H_{\mathrm{sub}}=\SI{0.57}{\micro\meter}$, for which the \gls{ee} increases from \SI{34.47}{\percent} to \SI{47.81}{\percent}. This improvement confirms that recovering the downward-emitted power requires not only a highly reflective mirror, but also the correct phase relation at the position of the \gls{qd}.
+
+The optical thickness of each \gls{dbr} layer determines the center and phase response of its reflection band. The thicknesses $H_{\ce{AlSb}}$ and $H_{\ce{GaSb}}$ were therefore swept simultaneously rather than selected independently.
+
+The results from this simultaneous sweep shown in \cref{fig:dbr_scan_HAlSbHGaSb} gives the refined thicknesses $H_{\ce{AlSb}}=\SI{0.131}{\micro\meter}$ and $H_{\ce{GaSb}}=\SI{0.099}{\micro\meter}$, increasing the \gls{ee} to \SI{48.53}{\percent}. It can be observed that the two thicknesses are coupled through the spectral position and phase of the \gls{dbr} response.
+
+Once the layer thicknesses had been fixed, the number of \gls{dbr} pairs $N$ was varied. Adding pairs initially increases the reflectivity and redirects more of the downward-emitted power upwards. However, as the reflectivity approaches unity, each additional pair produces a progressively smaller increase in \gls{ee}, leading to the observed saturation.
+
+\begin{figure}[htb]
+    \centering
+    \captionsetup{font=small}
+
+    \begin{minipage}[t]{0.5\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            trim={0 0 0 6.03mm},
+            clip
+        ]{Figures/DBR-scan/HAlSb_vs_HGaSb_v12.pdf}
+        \captionof{figure}{\Gls{ee} as a function of $H_{\ce{AlSb}}$ and
+        $H_{\ce{GaSb}}$.}
+        \label{fig:dbr_scan_HAlSbHGaSb}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            trim={0 0 0 0},
+            clip
+        ]{Figures/DBR-scan/opt_N_1to30_v6.pdf}
+        \captionof{figure}{\Gls{ee} as a function of the number of
+        \gls{dbr} pairs $N$.}
+        \label{fig:dbr_scan_N}
+    \end{minipage}
+\end{figure}
+
+Although the highest simulated \gls{ee} is obtained for a larger number of pairs, $N=6$ already provides \SI{51.04}{\percent} and was selected as a compromise between extraction efficiency and structural complexity. Adding further pairs produces only a limited improvement while increasing the total thickness and fabrication requirements of the \gls{dbr}.
+
+The collection-aperture response of this geometry was then evaluated. In contrast to the preceding sweeps, the \gls{na} is an external property of the collection optics and does not modify the structure itself.
+
+Compared with the response of the bullseye-only geometry in \cref{fig:scan_NA1}, \cref{fig:dbr_scan_NA} characterizes how the additional upward-directed power is distributed within the collection cone after introducing the reflector.
+
+Finally, the emission wavelength was swept to determine the spectral range over which the optimized bullseye and \gls{dbr} remain mutually aligned.
+
+\begin{figure}[htb]
+    \centering
+
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            trim={0 0 0 0},
+            clip
+        ]{Figures/DBR-scan/opt_NA_01to07_v1.pdf}
+        \caption{\Gls{ee} versus collection \gls{na}.}
+        \label{fig:dbr_scan_NA}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            trim={0 0 0 0},
+            clip
+        ]{Figures/DBR-scan/opt_lambda_v1.pdf}
+        \caption{Coarse spectral sweep.}
+        \label{fig:dbr_scan_lambda1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            trim={0 0 0 0},
+            clip
+        ]{Figures/DBR-scan/opt_lambda_v2.pdf}
+        \caption{Fine spectral sweep.}
+        \label{fig:dbr_scan_lambda2}
+    \end{subfigure}
+
+    \caption{Response of the final \gls{dbr}-backed geometry:
+    (\subref{fig:dbr_scan_NA}) dependence on the collection \gls{na};
+    (\subref{fig:dbr_scan_lambda1}) coarse wavelength sweep over
+    $\lambda\in[0.5,2.5]\,\si{\micro\meter}$; and
+    (\subref{fig:dbr_scan_lambda2}) fine wavelength sweep over
+    $\lambda\in[1.45,1.65]\,\si{\micro\meter}$.}
+    \label{fig:dbr_final_response}
+\end{figure}
+
+The comparison with the bullseye-only response in \cref{fig:scan_WL1} makes it possible to assess whether the addition of the \gls{dbr} changes the operating bandwidth or introduces a stronger sensitivity to the exact emission wavelength of the \gls{qd}.
+
+\FloatBarrier
+
+% =====================================================================
+\clearpage
+\section{Results summary}
+\label{sec:results_summary}
+
+The main optimization results are collected in \cref{tab:results_summary}. The table reports the optimal parameter values and the \gls{ee} achieved after each stage, first for the bullseye geometry alone and then after incorporating the \gls{dbr}.
+\vspace{1cm}
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{2}
+    \begin{tabular}{>{\centering\arraybackslash}m{1cm} l l c c}
+        \toprule
+         &\textbf{Phase} & \textbf{Parameter} & {\textbf{Optimal value}} & {\textbf{Efficiency}}\\
+        \midrule
+        \multirow{7}{*}{\rotatebox{90}{Without \gls{dbr}}}
+        & \multirow{5}{*}{Single-parameter} & Period $P$ & \SI{1.052}{\micro\meter} & \multirow{5}{*}{\SI{26.16}{\percent}} \\
+        &    & Fill factor $\mathrm{FF}$ & 0.50 & \\
+        &    & Etching depth $ED$ & \SI{0.52}{\micro\meter} & \\
+        &    & Central-disk diameter $D_c$ & \SI{0.53}{\micro\meter} & \\
+        &    & \Gls{qd} height $z_{\mathrm{QD}}$ & \SI{0.30}{\micro\meter} & \\
+        \cmidrule(l){2-5}
+        & \multirow{3}{*}{Double-parameter}
+        & $P$ and $\mathrm{FF}$ & \SI{1.07}{\micro\meter}; 0.45 & \multirow{3}{*}{\SI{34.47}{\percent}} \\
+        & & $P$ and $D_c$ & \SI{1.07}{\micro\meter}; \SI{0.52}{\micro\meter}& \\
+        & & $ED$ and $z_{\mathrm{QD}}$ & \SI{0.66}{\micro\meter}; \SI{0.38}{\micro\meter} & \\
+        \midrule
+        \multirow{4}{*}{\rotatebox{90}{With \gls{dbr}}}
+        & Single-parameter & Spacer height $H_{\mathrm{sub}}$ & \SI{0.57}{\micro\meter} & \SI{47.81}{\percent} \\
+        \cmidrule(l){2-5}
+        & \multirow{2}{*}{Double-parameter}
+            & \ce{AlSb} layer thickness $H_{\ce{AlSb}}$ & \SI{0.131}{\micro\meter} & \multirow{2}{*}{\SI{48.53}{\percent}} \\
+            & & \ce{GaSb} layer thickness $H_{\ce{GaSb}}$ & \SI{0.099}{\micro\meter} & \\
+        \cmidrule(l){2-5}
+        & Single-parameter
+            & Number of \gls{dbr} pairs $N$ & 6 & \SI{51.04}{\percent} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.5cm}
+    \caption{Summary of optimization results across all parameter sweeps.}
+    \label{tab:results_summary}
+\end{table}
+\vfill
+
+\newpage
+\section{Proposed Fabrication Route}
+\label{ch:fabrication}
+
+While the core of this work is the numerical design and optimization of the bullseye--DBR structure, the value of an optimized geometry is ultimately conditioned by whether it can be fabricated with the assumed fidelity. The extraction efficiency obtained in \cref{sec:ee} relies on a specific set of geometric parameters --- etch depth, ring widths, vertical position of the emitter --- and each of them maps onto a concrete fabrication step with its own tolerances. This section presents the envisioned fabrication route for the optimized device, from the epitaxial growth of the quantum dots to the top-down patterning of the bullseye, and closes with the characterization techniques that would verify that the fabricated geometry matches the simulated one. The process is presented as a realistic route based on established techniques reported for the antimonide platform; its experimental implementation lies beyond the scope of this thesis.
+
+% ---------------------------------------------------------------------
+\subsection{Quantum dot growth: from strained islands to droplet-etched dots}
+\label{sec:lde}
+
+Several epitaxial techniques exist for the self-assembly of \glspl{qd}; this work considers growth by \gls{mbe} \cite{asahiMolecularBeamEpitaxy2019}.
+
+\Acrlong{mbe} is a crystalline-layer growth technique performed under ultra-high-vacuum conditions. Beams of the constituent elements are directed towards a heated crystalline substrate, where the arriving atoms adsorb, diffuse across the surface and progressively incorporate into the lattice. The low growth rates and the independent control of the elemental fluxes through effusion cells allow the composition and thickness of each layer to be precisely adjusted, enabling the fabrication of heterostructures with abrupt interfaces.
+
+The mechanism adopted here, \gls{lde} nanohole filling, is best understood as the solution to the limitations of the conventional alternative, which is therefore summarized first.
+
+\subsubsection{Strain-driven growth: the Stranski--Krastanov route}
+\label{subsec:sk}
+
+The \gls{sk} process combines the two elementary growth modes of heteroepitaxy: \gls{fm} and \gls{vw} \cite{asahiMolecularBeamEpitaxy2019,chellu_highly_2021,michl_strainfree_2023a}. In \gls{fm} growth the deposited atoms bind more strongly to the substrate than to each other, so the material wets the surface and grows layer by layer. In \gls{vw} growth the opposite holds: adatoms prefer to bind to each other, and three-dimensional islands nucleate directly on the bare substrate.
+
+\gls{sk} growth is the strain-mediated combination of both. Deposition starts in a two-dimensional, layer-by-layer mode (as in \gls{fm}), but the lattice mismatch between the deposited material and the substrate builds up elastic energy as the film thickens. Beyond a critical thickness, the system spontaneously transitions to three-dimensional island formation, since forming islands relaxes part of the accumulated elastic energy. These islands are the \glspl{qd}. The sequence is:
+
+\begin{enumerate}
+    \item Formation of the \gls{wl}: a strained two-dimensional film of the dot material on the barrier surface.
+    \item Island nucleation ($2\mathrm{D}\rightarrow3\mathrm{D}$) once the critical thickness is exceeded, driven by the relaxation of elastic energy.
+    \item Capping: overgrowth with the barrier material, burying the islands.
+\end{enumerate}
+
+
+
+Two structural consequences of this mechanism limit its use for high-coherence single-photon emitters. First, the dots are inherently \emph{strained}, so the band structure is distorted by deformation potentials and, depending on crystal orientation, piezoelectric fields. Second, the \gls{wl} that necessarily precedes island formation remains in the final structure as a parasitic quantum well connected to every dot, providing a thermal escape channel for carriers, a source of spurious background emission, and a nearby charge reservoir whose fluctuations broaden the emission line.
+
+\subsubsection{Local droplet etching and nanohole filling}
+\label{subsec:lde-mechanism}
+
+\Gls{lde} decouples dot formation from any strain-driven mechanism, and in doing so removes both limitations at once. It belongs to the family of droplet epitaxy techniques and proceeds in two stages, both carried out \emph{in situ} in the \gls{mbe} chamber.
+
+In the first stage, metallic gallium droplets are deposited on the \ce{AlGaSb} surface. When the droplets are annealed at a suitable substrate temperature under a group-V (antimony) overpressure, the liquid metal locally dissolves the compound semiconductor underneath. The dissolved material migrates through the droplet and recrystallizes at the triple-phase boundary where liquid droplet, solid epilayer and vapor coexist, while part of the droplet metal spreads over the surface, captures antimony from the ambient flux and crystallizes around the opening. The net result is an etched nanohole surrounded by a slightly metal-enriched nanoring \cite{polczynskaLocalDropletEtchingassisted2026}. The depth and shape of the nanohole are controlled through the substrate temperature and the antimony flux; the low vapor pressure of antimony is precisely what grants fine control over both the droplet formation and the etching stage \cite{hilska_nanohole_2021}.
+
+In the second stage, the nanoholes are filled with a controlled amount of \ce{GaSb} and capped with \ce{AlGaSb}, so that the dot forms \emph{inside} the hole rather than on top of a strained layer \cite{hilska_nanohole_2021,polczynskaLocalDropletEtchingassisted2026}.
+
+Three consequences follow directly from this mechanism. First, since no lattice mismatch is involved in the formation of the dot, the resulting emitters are essentially \emph{strain-free}: the band structure is not distorted by deformation potentials or piezoelectric fields, and the optical coherence benefits from the absence of strain-related dephasing channels. Second, since no two-dimensional layer precedes the formation of the dot, there is no \gls{wl}: the emitter is electronically isolated from its surroundings, with no parasitic quantum well acting as a thermal escape channel for carriers, as a source of spurious emission, or as a nearby charge reservoir whose fluctuations would broaden the emission line. Third, the dot density is directly controlled by the droplet density, itself set by the deposition temperature and flux \cite{hilska_nanohole_2021}, which makes nucleation far more reproducible than the statistical island formation of \gls{sk} growth; moreover, the two-stage nature of the process opens the door to site-controlled growth on pre-patterned substrates.
+
+Regarding the choice of droplet material, gallium is employed rather than aluminum because the Ga-droplet route is the one demonstrated and characterized for \ce{AlGaSb} surfaces, where the etching dynamics it enables allow reliable control of the nanohole geometry \cite{hilska_nanohole_2021}. It is worth noting that the preference between droplet species is not universal but system-dependent: in other platforms, such as \ce{InAlAs/InP}, aluminum droplets have been found to yield nanoholes with a diameter that remains essentially constant across etching time, whereas indium and InAl droplets show a diameter reduction attributed to sidewall redeposition \cite{deutschInfluenceEtchingMaterial2025}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figures/fabrication/sk_vs_lde.pdf}
+    \caption{Comparison between SK and LDE methodes.}
+    \label{fig:sk_vs_lde}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Fabrication route for the optimized structure}
+\label{sec:fabroute}
+
+The fabrication route considered in this work begins with the sequential growth of the \gls{dbr}, spacer and active region on the substrate by \gls{mbe}. The complete vertical stack is grown first (\cref{subsec:phase1}), followed by the top-down patterning of the bullseye (\cref{subsec:phase2}). The lateral position of the dot relative to the center of the bullseye is defined using the approaches discussed in \cref{subsec:positioning}.
+
+\subsubsection{Phase 1 --- Epitaxial growth (MBE), bottom-up}
+\label{subsec:phase1}
+
+The sequence used to grow the substrate, \gls{dbr}, spacer, \gls{qd} layer and cap is illustrated in \cref{fig:fab-fase1}.
+
+\begin{enumerate}
+    \item \textbf{Substrate preparation: oxide desorption under Sb flux.} The \ce{GaSb}(001) wafer arrives covered by a native amorphous oxide formed on air exposure, which must be removed to expose an atomically clean, ordered surface. The wafer is heated in ultra-high vacuum until the oxides become volatile and sublime ($\sim$530--560\,\si{\celsius} for \ce{GaSb}), the transition being monitored \emph{in situ} by the change of the \gls{rheed} pattern from diffuse to streaky. The native amorphous oxide initially produces a diffuse diffraction pattern; as it desorbs and the ordered GaSb surface is recovered, sharp streaks associated with a reconstructed crystalline surface emerge. The stabilization of this streaky RHEED pattern is used as an indication that oxide removal is complete \cite{krishnaswamiMolecularBeamEpitaxy2008}.
+    Because antimony is far more volatile than gallium, heating without compensation would leave a Ga-rich, non-stoichiometric surface; an Sb overpressure is therefore maintained throughout, which preserves the surface reconstruction and additionally assists the volatilization of the oxides.
+    \item \textbf{\ce{GaSb} buffer.} A homoepitaxial buffer is grown to bury residual surface defects left by the desorption step and to recover an atomically smooth growth front before the optically critical layers. Since the DBR interfaces are the optical surfaces of the device, starting them from a roughness-free surface directly protects the mirror quality.
+    \item \textbf{DBR.} The $6$ AlSb/\ce{GaSb} quarter-wave pairs with the thicknesses optimized in \cref{subsec:dbr} ($H_\mathrm{AlSb}$, $H_\mathrm{GaSb}$) \cite{lambertHighReflectivity1551994}.
+    \item \textbf{\ce{AlGaSb} spacer} of thickness $H_\mathrm{sub}$, up to the base of the membrane.
+    \item \textbf{\ce{AlGaSb} up to the emitter height} $Z_\mathrm{QD}=0.38\,\si{\micro\meter}$.
+    \item \textbf{QD layer by \gls{lde} nanohole filling} (\emph{in situ}): growth is interrupted, Ga droplets etch the nanoholes, and these are filled with a controlled amount of \ce{GaSb} (\cref{subsec:lde-mechanism}). The dot is thereby formed at this exact height of the stack.
+    \item \textbf{\ce{AlGaSb} cap} completing the membrane ($0.28\,\si{\micro\meter}$ above the dot).
+\end{enumerate}
+
+Note that the dot ends up buried underneath the central disc of the bullseye, which is unetched material: the pattern-transfer step of Phase~2 never exposes it, and the $0.28\,\si{\micro\meter}$ cap protects it throughout the processing.
+
+\begin{figure}[htb!]
+\centering
+
+% Fila 1
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, trim={0 0 0 2cm}, clip]{Figures/fabrication/fase1_a.pdf}
+    \caption{GaSb(001) substrate}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, trim={0 0 0 2cm}, clip]{Figures/fabrication/fase1_b.pdf}
+    \caption{GaSb buffer}
+\end{subfigure}
+
+\medskip
+% Fila 2
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_c.pdf}
+    \caption{AlSb/GaSb DBR}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_d.pdf}
+    \caption{AlGaSb spacer ($H_\mathrm{sub}$)}
+\end{subfigure}
+
+\medskip
+% Fila 3
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_e.pdf}
+    \caption{AlGaSb up to $Z_\mathrm{QD}=0.38\,\si{\micro\meter}$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_f.pdf}
+    \caption{QD by LDE (nanohole filling)}
+\end{subfigure}
+
+\medskip
+% Fila 4
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_g.pdf}
+    \caption{Cap / complete membrane ($0.66\,\si{\micro\meter}$)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase1_legend.pdf}
+    % La leyenda no lleva \caption a propósito para que no salga " (h) "
+\end{subfigure}
+
+\caption{Phase 1: bottom-up MBE growth of the structure (a)--(g).}
+\label{fig:fab-fase1}
+\end{figure}
+
+\subsubsection{Registering the dot to the bullseye center}
+\label{subsec:positioning}
+
+\gls{lde} yields dots of high optical quality but at random in-plane positions. Two strategies exist to obtain a device with a single dot at the center of the resonator. In the \emph{random} approach, a low dot density is grown, an array of bullseyes is fabricated blindly, and the devices in which a dot happens to sit close enough to the center are post-selected optically; the processing is simple but the yield is low. In the \emph{deterministic} approach, adopted here, the dots are located before patterning and each bullseye is written centered on a selected dot.
+
+The deterministic route proceeds as follows \cite{gschreyInSituElectronBeam2013,sapienzaNanoscaleOpticalPositioning2015}. After growth, metallic alignment marks are defined on the sample surface, establishing a global coordinate system visible both to the localization tool and to the electron-beam writer. The dots are then located with respect to the marks by superimposing an \gls{sem} image containing the marks onto the spatially resolved emission map obtained by \gls{cl}, selecting dots that emit near $1550\,\si{\nano\meter}$ as single, isolated lines. Finally, the \acrfull{ebl} exposure of the bullseye is aligned to the marks so that the central disc of each resonator is centered on the coordinates of its selected dot. The tolerance of this alignment is not arbitrary: it is set by how fast the extraction efficiency degrades with the lateral offset between dot and resonator axis.
+
+\FloatBarrier
+\subsubsection{Phase 2 --- Top-down processing of the bullseye}
+\label{subsec:phase2}
+
+The lateral pattern is transferred by electron-beam lithography followed by dry etching. The mask strategy deserves a brief quantitative justification, since it determines the fidelity with which the critical dimensions of the design --- the tooth width $P\!\cdot\!\mathrm{FF}=0.4815\,\si{\micro\meter}$ and the trench width $W_\mathrm{air}=0.5885\,\si{\micro\meter}$ --- survive the etch.
+
+\paragraph*{Mask budget.}
+During the etch, the mask erodes together with the semiconductor at a rate ratio given by the selectivity $S=R_\mathrm{mat}/R_\mathrm{mask}$. Reaching the target depth $E_\mathrm{D}$ therefore consumes a mask thickness $E_\mathrm{D}/S$, and the minimum mask thickness with a safety factor $k$ is
+%
+\begin{equation}
+    t_\mathrm{mask} \geq \frac{k\,E_\mathrm{D}}{S}.
+    \label{eq:maskbudget}
+\end{equation}
+%
+For chlorine-based ICP-RIE of III--V compounds, reported selectivities against electron-beam resist span $S\approx3$--$16$, which with $k=1.3$ and $E_\mathrm{D}=0.66\,\si{\micro\meter}$ yields $t_\mathrm{mask}\in[0.05,\,0.29]\,\si{\micro\meter}$ \cite{nilsenHighAspectRatioEtching2006}. Even in the worst case, the aspect ratio of the mask itself, $t_\mathrm{mask}/\mathrm{CD_{min}}\approx0.6$, remains far below the practical limit ($\sim$2--3) for reliable resist patterning. A single resist layer is therefore aritmetically sufficient as etch mask for this geometry, and the process adopts this direct-resist route, reserving a dielectric hard mask (\ce{SiN_x}) as a fallback should the sidewall verticality or the critical-dimension fidelity prove insufficient (see below).
+
+The successive lithography, pattern-transfer, etching and mask-removal steps are illustrated in \cref{fig:fab-fase2}.
+
+\begin{enumerate}
+    \item \textbf{Cleaning} (acetone/IPA) and dehydration, ensuring resist adhesion and avoiding residues that could micromask the trench floor.
+    \item \textbf{Spin coating} of the electron-beam resist (PMMA), with thickness $\sim$0.3\,\si{\micro\meter} according to \cref{eq:maskbudget}.
+    \item \textbf{\gls{ebl} exposure} of the pattern (rings and central disc), aligned to the marks of the deterministic registration (\cref{subsec:positioning}).
+    \item \textbf{Development}: the exposed resist dissolves (positive tone), leaving the solid pattern that will act as mask.
+    \item \textbf{Descum} (optional): a mild \ce{O2} plasma removing resist residues from the openings.
+    \item \textbf{ICP-RIE} with chlorine chemistry (\ce{BCl3}/\ce{Cl2}), chosen for its high anisotropy \cite{zhangInductivelyCoupledPlasma1999,hongBCl3ArICPEtching2005}, down to $E_\mathrm{D}=0.66\,\si{\micro\meter}$.
+    \item \textbf{Resist stripping} and final cleaning.
+\end{enumerate}
+
+\paragraph*{Depth control.}
+The membrane and the spacer are the same material (\ce{AlGaSb}), and even between \ce{GaSb} and \ce{AlGaSb} the etch selectivity of chlorine chemistries is close to unity \cite{zhangInductivelyCoupledPlasma1999,hongBCl3ArICPEtching2005}. There is therefore no natural etch-stop layer at the target depth: $E_\mathrm{D}$ is controlled purely by time,
+%
+\begin{equation}
+    t_\mathrm{etch}=\frac{E_\mathrm{D}}{R_\mathrm{mat}},
+    \qquad
+    \frac{\delta E_\mathrm{D}}{E_\mathrm{D}}
+    \approx\frac{\delta R_\mathrm{mat}}{R_\mathrm{mat}},
+\end{equation}
+%
+so the depth accuracy inherits the run-to-run reproducibility of the etch rate. This motivates both a careful calibration of $R_\mathrm{mat}$ on the actual tool and the use of \emph{in situ} end-point detection by laser reflectometry rather than timing alone.
+
+\paragraph*{Sidewall fidelity and the hard-mask fallback.} 
+Because the resist erodes during the etch, its edge recedes laterally by some $\Delta$, imprinting a slight taper on the sidewall. The wall angle with respect to the vertical and the top-to-bottom \gls{cd} deviation are
+%
+\begin{equation}
+    \theta=\arctan\!\frac{\Delta}{E_\mathrm{D}},
+    \qquad
+    \Delta\mathrm{CD}\approx2\Delta .
+\end{equation}
+
+Assuming an illustrative lateral recession $\Delta=\SIrange{20}{50}{\nano\meter}$ over $E_{\mathrm{D}}=\SI{660}{\nano\meter}$ gives $\theta\approx\SIrange{1.7}{4.3}{\degree}$ and $\Delta\mathrm{CD}\approx\SIrange{40}{100}{\nano\meter}$, corresponding to \SIrange{8}{20}{\percent} of $\mathrm{CD}_{\min}$. These values are geometric estimates rather than process predictions, since the actual recession depends on the mask and etching conditions. A \ce{SiN_x} hard mask could provide greater resistance to lateral erosion, although it introduces an additional deposition and mask-opening process and may also produce undercut \cite{nilsenHighAspectRatioEtching2006}. Its suitability should therefore be evaluated from cross-sectional measurements of the first fabricated devices.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.65\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fab_planta.pdf}
+    \caption{Top view of the bullseye pattern.}
+\end{subfigure}
+% Fila 1
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase2_a.pdf}
+    \caption{Resist coating + EBL patterning}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase2_b.pdf}
+    \caption{Development: pattern in resist}
+\end{subfigure}
+
+\medskip
+% Fila 2
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase2_c.pdf}
+    \caption{ICP-RIE down to $E_\mathrm{D}=0.66\,\si{\micro\meter}$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Figures/fabrication/fase2_d.pdf}
+    \caption{Mask removal: final bullseye}
+\end{subfigure}
+
+\medskip
+\caption{Phase 2: top-down processing of the bullseye (b)--(e).}
+\label{fig:fab-fase2}
+\end{figure}
+
+
+
+
+\paragraph*{Cross-cutting risks}
+
+Three fabrication risks deserve explicit mention:
+\begin{itemize}
+    \item \ce{AlSb} (and Al-rich \ce{AlGaSb}) oxidizes readily on air exposure \cite{dasilvaOxidationAlSb1991} --- the reason several groups employ \ce{AlAsSb} or \ce{GaSb} capping. In this design the Al-rich layers remain buried, which mitigates but does not eliminate the concern at the etched sidewalls.
+    \item The accuracy of $E_\mathrm{D}$ and the sidewall verticality impact the simulated extraction efficiency directly.
+    \item The bullseye--QD alignment accuracy in the deterministic route, whose tolerance should be quantified by simulation.
+\end{itemize}
+
+\FloatBarrier
+% ---------------------------------------------------------------------
+\subsection{Characterization}
+\label{sec:characterization}
+
+The role of characterization is to verify that the fabricated geometry matches the simulated one, parameter by parameter, and finally that the device emits where it was designed to. The techniques are complementary rather than redundant, and each is assigned to the magnitudes it measures reliably.
+
+\subparagraph*{\Gls{sem}.}
+Plan-view \gls{sem} verifies the lateral geometry: ring concentricity and the critical dimensions $P\!\cdot\!\mathrm{FF}$ and $W_{\mathrm{air}}$. Cross-sectional \gls{sem}, performed on a cleaved facet or after \gls{fib} sectioning of a sacrificial device, directly measures the etching depth $E_{\mathrm{D}}$ and sidewall angle $\theta$ without probe convolution. It can also resolve the buried \gls{dbr} layer thicknesses and $z_{\mathrm{QD}}$.
+
+\subparagraph*{AFM.}
+Atomic force microscopy provides a direct, non-destructive and sub-nanometer measurement of the etch depth $E_\mathrm{D}$, by scanning across the grating and reading the height difference between tooth top and trench floor. The only geometric requirement is that the tip reaches the trench floor: modeling the tip as a cone of half-angle $\alpha$, its width at height $h$ above the apex is $2h\tan\alpha$, so touching the bottom of a trench of width $W_\mathrm{air}$ and depth $E_\mathrm{D}$ requires
+%
+\begin{equation}
+    \tan\alpha < \frac{W_\mathrm{air}}{2E_\mathrm{D}}
+    = \frac{0.589}{2\times0.66}
+    \;\Rightarrow\;
+    \alpha < 24^\circ,
+\end{equation}
+%
+which standard pyramidal tips ($\alpha\sim15$--$25^\circ$) only marginally satisfy: a sharp or high-aspect-ratio tip is required. AFM additionally quantifies the RMS roughness of the trench floor and tooth tops, relevant because roughness introduces scattering losses that degrade the extraction efficiency. Conversely, AFM is not assigned the sidewall profile: the measured image is the surface dilated by the tip shape, so near-vertical walls are systematically imaged with the slope of the tip flank rather than their own, and the few-degree tapers of interest here fall below what a standard tip can resolve faithfully \cite{villarrubiaAlgorithmsScannedProbe1997}.
+
+\subparagraph*{Optical characterization.}
+Spatially resolved \gls{cl} measurements at cryogenic temperature would be used to locate individual \glspl{qd} and identify those exhibiting an isolated emission line close to \SI{1550}{\nano\meter}. In the deterministic fabrication route, the resulting emission map would also provide the positioning information required to align the bullseye with the selected emitter \cite{gschreyInSituElectronBeam2013,sapienzaNanoscaleOpticalPositioning2015}, as described in \cref{subsec:positioning}. Since the bullseye is patterned after this localization step, its geometrical parameters could additionally be adjusted to the measured emission wavelength of each \gls{qd}. The effect of the patterned structure on the collected emission could then be assessed by comparing the spectrally integrated \gls{cl} intensity before and after fabrication, or against an unpatterned reference region, while maintaining equivalent excitation and collection conditions.
+Such a comparison would provide a qualitative measure of the enhancement in collected intensity, although it should not be directly identified with the simulated extraction-efficiency enhancement without a fully calibrated optical measurement.
+
+Spectral isolation and an increased collected intensity do not, by themselves, demonstrate single-photon emission. The single-photon purity would therefore be evaluated through the second-order correlation function using a \gls{hbt} setup, following the procedure introduced in \cref{sec:g2-hbt}. The observation of photon antibunching, with \(g^{(2)}(0)<0.5\) \cite{michler_quantum_2000}, would confirm that the selected emission line is predominantly associated with a single-photon emitter.
+
+Even after its single-photon character has been established, the emitted photons are not necessarily mutually indistinguishable. The indistinguishability of photons generated in consecutive excitation cycles could subsequently be evaluated through \gls{hom} interference, as described in \cref{sec:hom-interference}. The corresponding \gls{hom} visibility would quantify the overlap between their spatial, spectral, polarization and temporal modes.

@@ -1,0 +1,557 @@
+\section{Quantum Dots as single-photon emitters}
+\sectionmark{QDs as single-photon emitters}
+
+\subsection{Band theory and quantum confinement}\label{sec:band-theory}
+
+To contextualize the electronic behavior of the system, band theory is introduced following the theoretical framework of Charles Kittel in \textit{Introduction to Solid State Physics} \cite{kittelIntroductionSolidState20xx} and the application of this model to semiconductors by Peter Yu and Manuel Cardona in \textit{Fundamentals of Semiconductors: Physics and Materials Properties} \cite{yuFundamentalsSemiconductorsPhysics2010}.
+
+In a crystalline solid, the periodic potential created by the regularly spaced atomic cores restricts the energies that an electron may occupy. Solving the Schrödinger equation for this periodic potential yields allowed energy bands separated by forbidden gaps \cite{kittelIntroductionSolidState20xx,yuFundamentalsSemiconductorsPhysics2010}.
+
+At absolute zero, $T=\SI{0}{\kelvin}$, the valence band of an intrinsic semiconductor is completely filled, whereas the conduction band is empty.
+The two bands are separated by the bandgap energy $E_g$. In a semiconductor this gap is moderate, of the order of $\qtyrange{0.5}{3}{\electronvolt}$ \cite{yuFundamentalsSemiconductorsPhysics2010}, so that electrons can be promoted from the valence to the conduction band by thermal or optical excitation.
+
+A defining feature of a bulk semiconductor is that, within each band, the electron is free to move in all three spatial directions. Its energy therefore varies continuously, and the corresponding density of states grows as $\rho(E) \propto \sqrt{E}$. This continuous distribution of available states is the starting point from which all low-dimensional behavior departs.
+
+The picture changes when one or more spatial dimensions of the material are reduced to a length scale comparable to the exciton Bohr radius \cite{yuFundamentalsSemiconductorsPhysics2010}. In that regime the electron wavefunction is forced to satisfy boundary conditions analogous to those of a particle in a box, and the component of the energy associated with the confined direction becomes quantized. Reducing the dimensionality therefore removes translational degrees of freedom one at a time, progressively discretizing the energy spectrum, as summarized in \cref{fig:dos_dimensionality}.
+
+In a quantum well (2D), the carrier is confined along the growth direction but remains free in the plane, and the density of states becomes a staircase of constant steps. In a quantum wire (1D), confinement in two directions leaves a single free axis and produces a density of states that peaks sharply at each subband edge. Finally, in a quantum dot (0D) the carrier is confined in all three directions and possesses no translational freedom at all \cite{kittelIntroductionSolidState20xx,yuFundamentalsSemiconductorsPhysics2010}. The energy spectrum collapses into a set of discrete levels, formally described by a series of delta functions, in close analogy with the discrete orbitals of an atom. For this reason quantum dots are often referred to as \emph{artificial atoms}.
+
+\begin{figure}[h]
+    \centering
+    \input{Figures/DOS_materials}
+    \caption{Density of states as a function of energy for bulk (3D), quantum well (2D), quantum wire (1D) and quantum dot (0D) systems.}
+    \label{fig:dos_dimensionality}
+\end{figure}
+
+So far the valence band has been treated as a single entity, but its internal structure plays a decisive role in the optical transitions of the dot. The valence band originates mainly from the $p$~orbitals of the constituent atoms and therefore comprises three subbands, degenerate at the zone center in the absence of further interactions. The orbital motion of the electrons generates an effective magnetic field that couples to their spin, the \emph{spin--orbit interaction}, and its effect on the valence band is to shift one particular combination of the $p$~states downwards in energy. This is the \gls{so} band. The magnitude of the splitting, $\Delta_{\text{SO}}$, is a fixed property of each material; in \ce{GaSb} it amounts to $\Delta_{\text{SO}} = \SI{0.76}{\electronvolt}$ \cite{yuFundamentalsSemiconductorsPhysics2010,BandStructureCarriera}, large enough to place the \gls{so} band far below the band edge and render it irrelevant for the fundamental optical transitions considered in this work.
+
+The two bands that remain degenerate at the $\Gamma$ point are the \gls{hh} and \gls{lh} bands. They correspond to different combinations of the $p_x$, $p_y$ and $p_z$ orbitals with the spin, characterized by the total angular momentum projections $\ket{J=3/2,\, m_J=\pm 3/2}$ (\gls{hh}) and $\ket{J=3/2,\, m_J=\pm 1/2}$ (\gls{lh}) \cite{yuFundamentalsSemiconductorsPhysics2010,BandStructureCarriera}. Their names reflect their different effective masses, which determine both the curvature of each subband and how far each state shifts in energy when strain or quantum confinement is introduced. How this degeneracy is lifted in the present system, and why it leaves the heavy hole as the topmost valence state, is examined in \cref{sec:hhlh}.
+
+Deeper bands lie far below in energy and remain completely filled, while higher bands are empty and energetically inaccessible; only the pair of bands adjacent to the gap participates in transport and in the optical transitions at the energies of interest, which is why the analysis can be restricted to them \cite{kittelIntroductionSolidState20xx}.
+
+
+
+The discrete spectrum of a quantum dot has a direct and decisive consequence for its optical behavior. Because only a finite set of energy levels is available, an electronic transition between two of them releases its energy as a photon of a single, well-defined wavelength, rather than over a continuous range as in bulk material \cite{yuFundamentalsSemiconductorsPhysics2010,leguayUnveilingElectronicStructure2024}. The emission energy is set by the fundamental gap of the dot material together with the confinement energies of the electron and hole ground states,
+\begin{equation}
+    E_{\text{photon}} = E_g + E_{e1} + E_{\text{hh}1},
+    \label{eq:emission_energy}
+\end{equation}
+
+where $E_{e1}$ and $E_{hh1}$ denote the confinement energies of the first electron and first heavy-hole levels, respectively. By engineering the dot composition and dimensions, this transition can be tuned to the desired wavelength: in the present work, the \SI{1550}{\nano\meter} window of the telecommunications C-band.
+
+This wavelength selectivity, however, is only one of the two properties that make quantum dots attractive as quantum light sources. The second is their ability to emit photons strictly one at a time, which follows directly from the discrete level structure and is examined in the following subsection.
+
+\subsection{Excitation and photon emission}\label{sec:excitation}
+
+The discrete energy-level structure introduced in the previous subsection determines the energies, and therefore the wavelengths, of the optical transitions available to a \gls{qd}. This section describes the excitation and radiative-recombination processes that produce photon emission and introduces the figures of merit used to evaluate the resulting single-photon source.
+
+The excitation and emission cycle illustrated in \cref{fig:exciton_cycle} begins with the creation of an electron--hole pair. This can be achieved either electrically, by injecting carriers through doped contacts, or optically, by illuminating the dot with a laser. The present work concerns the optical case, in which the quantum dot is modeled as an electric dipole source (as justified on \cref{ch:methods}) and no electrical contacts are considered. Optical excitation itself admits several schemes. In above-band excitation \cite{piccininiAdvancedOpticalExcitation2025}, the laser energy lies well above the dot gap and generates carriers in the surrounding barrier material, which subsequently relax into the dot; this scheme is experimentally simple but introduces timing jitter and dephasing. In quasi-resonant and strictly resonant excitation schemes, the laser directly addresses an excited state and the fundamental state of the \gls{qd}, respectively, yielding superior coherence at the cost of a more demanding optical setup \cite{piccininiAdvancedOpticalExcitation2025,senellartHighPerformanceSemiconductor2017}.
+
+\begin{figure}[h]
+    \centering
+    \input{Figures/qd_excitation_diagram}
+    \caption{Excitation and emission cycle of a quantum dot. Carriers generated by optical pumping relax to the ground levels $e_1$ and $hh_1$, followed by radiative recombination and single-photon emission.}
+    \label{fig:exciton_cycle}
+\end{figure}
+
+Once carriers are created, they relax towards the lowest available levels: the first electron level $e_1$ and the first heavy-hole level $hh_1$, through phonon emission. This relaxation occurs on a picosecond timescale, roughly three orders of magnitude faster than the subsequent radiative recombination, which takes place over nanoseconds \cite{michl_strainfree_2023a,chellu_highly_2021}. The clear separation between these timescales ensures that the dot reaches a well-defined ground configuration before emitting, so that the properties of the emitted photon are largely independent of how the carriers were originally injected.
+
+The radiative transition relevant to this work is the recombination of an electron in $e_1$ with a hole in $hh_1$. The heavy-hole character of the upper valence state, rather than the light-hole one, follows from the confinement condition of the structure, which split the two and leave $hh_1$ as the topmost valence level. The recombination releases a photon whose energy is given by \cref{eq:emission_energy}, placing the emission in the telecommunications C-band for the GaSb/AlGaSb system considered here.
+
+The rate at which this recombination occurs is the spontaneous emission rate $\Gamma$, and its inverse defines the radiative lifetime $\tau = 1/\Gamma$. A central point for the remainder of this work is that $\Gamma$ is not an intrinsic constant of the emitter. According to Fermi's golden rule, the spontaneous emission rate is proportional to the local density of optical states available to the photon, which in turn depends on the electromagnetic environment surrounding the dot \cite{purcellSpontaneousEmissionProbabilities1946,novotnyPrinciplesNanoOptics2012}. Shaping that environment with photonic structures therefore provides a means of controlling the emission itself, a possibility developed quantitatively in \cref{sec:purcell}.
+
+\subsubsection{Single-photon purity and second-order correlation}
+\label{sec:g2-hbt}
+
+The first property used to assess the quality of a single-photon source is
+its \emph{purity}, namely, the probability that each excitation cycle
+produces no more than one photon. In a \gls{qd}, the occupation of the
+exciton ground state prevents a second radiative recombination from taking
+place until the emitter has been re-excited. Multi-photon events are
+therefore strongly suppressed.
+
+Single-photon purity is quantified through the normalized second-order
+correlation function \cite{glauberQuantumTheoryOptical1963},
+
+\begin{equation}
+    g^{(2)}(\tau)
+    =
+    \frac{
+        \left\langle
+            I(t)I(t+\tau)
+        \right\rangle
+    }{
+        \left\langle I(t)\right\rangle^2
+    },
+    \label{eq:second-order-correlation}
+\end{equation}
+
+where \(I(t)\) is the detected optical intensity and \(\tau\) is the time
+delay between two detection events. The value \(g^{(2)}(0)\) measures the
+probability of detecting two photons simultaneously relative to that
+expected for statistically independent detection events. An ideal
+single-photon source satisfies
+
+\begin{equation}
+    g^{(2)}(0)=0,
+    \label{eq:ideal-single-photon}
+\end{equation}
+
+whereas coherent light follows Poissonian statistics and gives \(g^{(2)}(0)=1\). Experimentally, a value $g^{(2)}(0)~<~0.5$ is commonly used as evidence that the measured emission is predominantly generated by a single emitter.
+
+The correlation function is measured using a
+\acrfull{hbt} configuration \cite{hanburybrownTestNewType1956,eisamanInvitedReviewArticle2011}. The emission line of the selected \gls{qd} is spectrally filtered and divided by a \(50{:}50\) beamsplitter between two single-photon detectors. A time-correlated counting system records the delay between detection events at the two outputs. For a single-photon emitter, simultaneous detections are suppressed, producing an antibunching dip around \(\tau=0\). Under pulsed excitation, $g^{(2)}(0)$ is obtained by comparing the area of the coincidence peak at zero delay with the average area of the neighboring peaks. A suppressed central peak indicates that two photons are rarely emitted within the same excitation cycle. Any correction for background emission or detector dark counts must be reported.
+
+\subsubsection{Photon indistinguishability and
+Hong--Ou--Mandel interference}
+\label{sec:hom-interference}
+
+Single-photon purity does not guarantee that photons emitted in different excitation cycles are identical. Their \emph{indistinguishability} also requires them to share the same spatial mode, polarization, and spectrum. In a \gls{qd}, this property can be degraded by dephasing, spectral diffusion and timing jitter. Resonant excitation and a short radiative lifetime generally reduce the influence of these processes.
+
+Photon indistinguishability is commonly evaluated through \acrfull{hom} interference. Two photons are directed simultaneously towards the two input ports of a \(50{:}50\) beamsplitter. If they are indistinguishable, the probability amplitudes corresponding to the photons leaving through different output ports interfere destructively. Both photons therefore leave through the same port, suppressing coincidence events between detectors placed at the two outputs \cite{hongMeasurementSubpicosecond1987}.
+
+For a source emitting sequential photons, the experiment can be implemented using an unbalanced interferometer whose path-length difference matches the time between consecutive excitation pulses \cite{santoriIndistinguishablePhotons2002}. The coincidence rate obtained for indistinguishable photons, usually prepared with parallel polarizations, is compared with a reference measurement in which the photons are made distinguishable, for example by setting their polarizations orthogonally. The resulting \gls{hom} visibility can be defined as
+
+\begin{equation}
+    V_{\mathrm{HOM}} = \frac{C_{\perp}-C_{\parallel}}{C_{\perp}},
+    \label{eq:hom-visibility}
+\end{equation}
+
+where \(C_{\parallel}\) and \(C_{\perp}\) denote the zero-delay coincidence rates, or the corresponding integrated peak areas, for parallel and orthogonal polarizations, respectively. Ideally indistinguishable photons produce \(C_{\parallel}=0\) and therefore \(V_{\mathrm{HOM}}=1\).
+
+Purity and indistinguishability are governed primarily by the emitter, its environment and the excitation conditions. Their achievable values at a given wavelength nevertheless depend strongly on the material platform. The following section therefore examines the \ce{GaSb}/\ce{AlGaSb} system adopted in this work and explains why it provides direct access to the telecommunications C-band.
+
+
+\subsection{GaSb/AlGaSb material system}
+\subsubsection{Comparison with InAs}
+One of the most common platforms for the implementation of \glspl{qd} is \ce{InAs}. However, its native emission lies far from the C-band, and reaching it requires introducing large strains that degrade the optical quality of the emitter. To understand the origin of this limitation, it is convenient to start from the emission wavelength predicted by each material.
+
+From the \textit{bandgap} energies of \ce{InAs} and \ce{GaSb} at \SI{4}{\kelvin} and \SI{300}{\kelvin} \cite{BandStructureCarrier,BandStructureCarriera}, and \cref{eq:emission_energy}, the wavelength corresponding to the bandgap energy, hereafter referred to as the bandgap wavelength, is obtained:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Material}
+        & \textbf{Temperature}
+        & \textbf{Bandgap energy, $E_g$}
+        & \textbf{Bandgap wavelength, $\lambda_g$} \\
+        \midrule
+        \ce{GaSb}
+        & \SI{300}{\kelvin}
+        & \SI{0.72}{\electronvolt}
+        & \SI{1722}{\nano\meter} \\
+
+        \ce{GaSb}
+        & \SI{4}{\kelvin}
+        & \SI{0.81}{\electronvolt}
+        & \SI{1531}{\nano\meter} \\
+
+        \ce{InAs}
+        & \SI{300}{\kelvin}
+        & \SI{0.35}{\electronvolt}
+        & \SI{3543}{\nano\meter} \\
+
+        \ce{InAs}
+        & \SI{4}{\kelvin}
+        & \SI{0.42}{\electronvolt}
+        & \SI{2952}{\nano\meter} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Bulk bandgap energies of \ce{GaSb} and \ce{InAs} and their corresponding wavelengths, calculated as $\lambda_g=hc/E_g$.}
+    \label{tab:material_bandgaps}
+\end{table}
+
+As observed in \cref{tab:material_bandgaps}, bulk \ce{GaSb} already emits very close to the C-band, whereas \ce{InAs} emits in the mid-infrared ($\sim\SI{3}{\micro\meter}$), at an energy considerably lower than that corresponding to \SI{1550}{\nano\meter} \cite{BandStructureCarriera,BandStructureCarrier}.
+For an \ce{InAs} \gls{qd} to emit in the C-band it is therefore necessary to \emph{raise} its transition energy. That increase is provided by quantum confinement and strain; in the present case, it is recalled that the \gls{qd} is considered strain-free thanks to \gls{lde} fabrication (\cref{subsec:lde-mechanism}).
+
+The effect of confinement is described, to a first approximation, by the quantum box model. The confinement energy of the electron and of the \gls{hh} in the ground state is given by:
+
+\begin{align}
+    E_{\text{e}}^{\text{conf.}}   &= \frac{\hbar^2\pi^2}{2m_\text{e}^*L^2},
+    &
+    E_{\text{hh}}^{\text{conf.}}  &= \frac{\hbar^2\pi^2}{2m_{\text{hh}}^*L^2}
+    \label{eq:conf_e_hh}
+    \\[6pt]
+    E_{\text{conf.}} &\propto \frac{1}{L^2},
+    &
+    E_{\text{conf.}} &\propto \frac{1}{m^*}
+    \label{eq:conf_proportionality}
+\end{align}
+
+Two key dependences follow from \cref{eq:conf_proportionality}: the confinement energy grows as the dot size is reduced ($1/L^2$) and is larger the smaller the effective mass ($1/m^*$). Since the electron has a much smaller effective mass than the hole, its confinement energy is considerably larger ($E_{\text{e}_1} \gg E_{\text{hh}_1}$).
+
+This same mass dependence underlies the HH/LH splitting, developed in \cref{sec:hhlh}.
+Consequently, the fundamental transition has heavy-hole character, which in the \gls{lde} (strain-free) system is due solely to confinement and not to strain.
+
+It should be stressed that the quantum-box model is used here only to identify the main physical trends and does not provide an accurate prediction of the transition energy. Its accuracy is limited by several factors \cite{yuFundamentalsSemiconductorsPhysics2010}. First, the \ce{AlGaSb} barrier is not infinitely high: the wavefunction penetrates partially into it, which reduces the actual confinement energy with respect to that predicted by the infinite-barrier model. Second, a real quantum dot is not a one-dimensional box, but a filled nanohole with a lens or disk shape, so the confinement is three-dimensional and anisotropic. Third, in low-gap materials such as \ce{InAs} the effective mass ceases to be constant and depends on the energy (band non-parabolicity), which introduces errors that grow as the gap decreases. Finally, the Coulomb interaction between the electron and the hole (exciton binding energy) shifts the transition by a few \si{\milli\electronvolt} with respect to the value obtained by adding only the confinement energies.
+
+The accurate prediction of the emission energy therefore requires more complete numerical methods (such as the eight-band $k\cdot p$ method), \textit{tight-binding} models, or the self-consistent solution of the Schrödinger and Poisson equations, capable of incorporating finite barriers, non-parabolicity and the real geometry of the dot \cite{leguayUnveilingElectronicStructure2024}. Since the aim of this work is the electromagnetic design of the extraction structures and not the calculation of the electronic structure of the quantum dot, the qualitative description above has been adopted, which is sufficient to justify the choice of material.
+
+Overall, this analysis (\cref{tab:material_bandgaps}) shows that \ce{GaSb} starts from a gap energy very close to that required by the C-band, so that it only needs fine tuning through confinement. \ce{InAs}, in contrast, starts from a much lower energy and requires a considerable blue-shift. When this is performed on a \ce{GaAs} substrate, the lattice mismatch (around \SI{7}{\percent}) introduces two effects: on the one hand, it raises the effective gap of \ce{InAs} through hydrostatic deformation and, on the other, it forces \gls{sk}-type self-assembled growth with the formation of islands and the unavoidable wetting layer. The result is that \ce{InAs}/\ce{GaAs} quantum dots typically emit between \SIrange{900}{1000}{\nano\meter}, reaching the O-band ($\sim\SI{1300}{\nano\meter}$) with difficulty and requiring additional intervention to reach the C-band \cite{matthewsDefectsEpitaxialMultilayers1974,sittigThinfilmInGaAsMetamorphic2022}.
+
+To circumvent this limitation and shift the \ce{InAs} emission towards the C-band, several strategies have been proposed, all of them aimed at reducing the effective gap or the strain of the system. The first consists of introducing metamorphic buffer layers: a graded \ce{InGaAs} layer inserted between the \ce{GaAs} substrate and the quantum dots, which progressively relaxes the strain and reduces the effective gap of the emitter \cite{sittigThinfilmInGaAsMetamorphic2022}. The price of this relaxation is the appearance of dislocations and crystalline defects that degrade the optical quality of the material.
+
+A second strategy replaces the \ce{GaAs} substrate with \ce{InP}. The smaller lattice mismatch of this system makes it possible to employ \ce{InAs} quantum dots with \ce{InGaAsP} barriers subjected to much less strain, reaching emission at \SI{1550}{\nano\meter} \cite{holewaHighThroughputQuantumPhotonic2024}. However, it is a technologically less mature and more costly platform, which generally offers quantum dots of lower quality than the conventional \ce{InAs}/\ce{GaAs} system.
+
+A third route resorts to strain-reducing layers: an \ce{InGaAs} capping over the quantum dots that decreases the accumulated strain and shifts the emission towards the red. Nevertheless, this method offers limited control over the final wavelength and hardly reaches \SI{1550}{\nano\meter} comfortably.
+
+All these techniques share the same nature: they are corrections that force an emission the material does not provide naturally, and they do so at the cost of degrading the optical quality of the emitter. In contrast, the \ce{GaSb/AlGaSb} system accesses the C-band intrinsically, without the need for strain engineering, which constitutes its main advantage as a platform for single-photon sources in telecommunications.
+
+\subsubsection{Native C-band emission in \ce{GaSb/AlGaSb}}
+\label{sec:native_cband}
+
+The suitability of the \ce{GaSb/AlGaSb} system for C-band emission rests on the combination of four features.
+
+First, the fundamental gap of \ce{GaSb} (\cref{tab:material_bandgaps}) lies very close to the \SI{0.80}{\electronvolt} that correspond to \SI{1550}{\nano\meter}. Only a moderate confinement energy is therefore required to reach the target wavelength, in contrast with the large blue-shift that the \ce{InAs} platform must engineer.
+
+Second, the band alignment between \ce{GaSb} and the \algasb{0.1} barrier is of type~I \cite{chellu_highly_2021,leguayUnveilingElectronicStructure2024}: both the conduction-band minimum and the valence-band maximum of the heterostructure lie within the \ce{GaSb} region, so that electron and hole are confined in the same volume. This guarantees a strong electron--hole overlap --- and hence an efficient radiative recombination --- and makes the fundamental transition spatially direct.
+
+Third, the confinement contribution to the emission energy of \cref{eq:emission_energy} is controlled geometrically. The depth and diameter of the nanohole, together with the amount of filling material, set the dimensions of the dot, so the transition can be tuned onto \SI{1550}{\nano\meter} by adjusting growth parameters rather than by fighting against strain.
+
+Fourth, because the system is nearly lattice matched, no hydrostatic deformation inflates the effective gap, as occurs in \ce{InAs/GaAs}. The bulk gap of \ce{GaSb} at 4K \cref{tab:material_bandgaps} is therefore an accurate starting point, and confinement provides only the required fine adjustment.
+
+The dots considered in this work are grown by \gls{lde} nanohole filling.
+In this technique, metallic gallium droplets deposited on the \ce{AlGaSb}
+surface etch nanoscale holes into it, which are subsequently filled with
+\ce{GaSb} and capped; the dot therefore forms \emph{inside} the hole
+rather than as a strain-driven island on top of a two-dimensional layer,
+as in conventional \gls{sk} growth. Two consequences of this mechanism
+are relied upon in what follows. First, since the formation of the dot
+does not depend on lattice mismatch, the resulting emitters are
+essentially \emph{strain-free}. Second, no continuous layer precedes the
+dot, so there is no \gls{wl} surrounding it \cite{hilska_nanohole_2021,chellu_highly_2021,michl_strainfree_2023a}. The growth process, and a
+detailed comparison with \gls{sk} growth, are developed in
+\cref{ch:fabrication}.
+
+
+\subsubsection{Confinement-induced heavy-hole--light-hole splitting}
+\label{sec:hhlh}
+
+As introduced in \cref{sec:band-theory}, the \gls{hh} and \gls{lh} bands are degenerate at the $\Gamma$ point of the bulk crystal. Any perturbation that acts differently on the two states lifts this degeneracy, and in quantum dot systems two such mechanisms exist. The first is strain: biaxial deformation shifts the \gls{hh} and \gls{lh} states by different amounts through their deformation potentials, and it is the dominant mechanism in highly mismatched platforms such as \ce{InAs/GaAs}. The second is quantum confinement itself: as expressed by \cref{eq:conf_proportionality}, the confinement energy scales inversely with the effective mass along the confinement direction, and since $m^*_{\text{hh}} > m^*_{\text{lh}}$ in that direction, the light hole is pushed further away from the band edge than the heavy hole \cite{leguayUnveilingElectronicStructure2024}.
+
+In the strain-free dots considered in this work the first mechanism is absent by construction, so the \gls{hh}--\gls{lh} splitting arises purely from confinement. The heavy hole, being the less confined of the two, remains the topmost valence state, and the fundamental transition is $e_1 \rightarrow hh_1$ with essentially pure heavy-hole character.
+
+
+\section{Photonic extraction efficiency}
+\label{sec:ee}
+
+\subsection{Definition and limiting factors}
+\label{sec:ee_definition}
+
+The brightness of a single-photon source is not a single figure but the product of a chain of efficiencies, and distinguishing its links is essential to identify where design effort pays off. The \emph{internal quantum efficiency} ($\eta_{\text{int}}$), is the probability that an excitation cycle produces a photon; it is a property of the emitter itself and, for quantum dots at cryogenic temperature, approaches unity. The \emph{extraction efficiency} ($\eta_{\text{ext}}$), is the fraction of the generated photons that actually leave the semiconductor towards the collection optics; it is a property of the photonic environment, not of the emitter. Finally, the \emph{collection efficiency} ($\eta_{\text{col}}$), accounts for the losses of the optical setup downstream (i.e. lens transmission, mirrors, fiber coupling) \cite{barnesSolidStateSinglePhoton2002,senellartHighPerformanceSemiconductor2017}. The overall source efficiency is the product of the three. Since $\eta_{\text{int}}$ is already close to its ceiling and $\eta_{\text{col}}$ is fixed by the instrumentation, the extraction efficiency is at once the weakest link of the chain and the only one accessible to photonic design; it is, accordingly, the figure of merit of this work.
+
+Throughout this thesis the extraction efficiency is defined
+operationally with respect to a target numerical aperture: the fraction of the total power emitted by the dot that crosses a plane above the device within the cone corresponding to $\text{NA} = 0.4$ (\cref{sec:na_farfield}). This definition folds the geometric part of the collection into the extraction figure, leaving to $\eta_{\text{col}}$ only the transmission of the optical elements, and corresponds directly to the quantity computed in the simulations (\cref{ch:methods}).
+
+The reason why $\eta_{\text{ext}}$ is significantly low by default is purely electromagnetic. The bullseye layer is made of \ce{Al_{0.1}Ga_{0.9}Sb}, with a refractive index of $n\approx3.861$ at $\lambda=\SI{1550}{\nano\meter}$. The corresponding critical angle at the semiconductor--air interface is
+
+\begin{equation}
+    \theta_c
+    =
+    \arcsin\left(
+    \frac{n_{\mathrm{air}}}
+    {n_{\ce{Al_{0.1}Ga_{0.9}Sb}}}
+    \right)
+    \approx \SI{15.0}{\degree}.
+\end{equation}
+
+Only the photons emitted within this narrow cone around the surface normal can escape directly \cite{polyanskiyRefractiveindexinfoDatabaseOptical2024,barnesSolidStateSinglePhoton2002}; the rest undergo total internal reflection and remain trapped in the crystal. For an isotropic emitter, the escaping fraction \cite{barnesSolidStateSinglePhoton2002} can be estimated as
+\begin{equation}
+    \eta_{\text{esc}} \approx \frac{1}{4n^2} \approx \SI{1.67}{\percent}
+    \quad \text{for \ce{AlGaSb}}.
+    \label{eq:escape_cone}
+\end{equation}
+This expression assumes isotropic emission and neglects interference effects, so it should be read as an order-of-magnitude estimate rather than an exact result. It nonetheless captures the essence of the problem: fewer than two photons in a hundred leave the crystal unaided, and the fraction collected within a finite aperture is smaller still. The high refractive index that enables optical guiding and confinement also limits photon extraction through total internal reflection.
+
+It is instructive to classify where the trapped photons go, because each loss channel calls for a different countermeasure \cite{davancoCircularDielectricGrating2011,xiongEfficientGenerationSingle2023}. A first fraction is emitted at large polar angles, undergoes total internal reflection and propagates laterally through the \ce{AlGaSb} layer until it is scattered or absorbed; this channel is addressed by the bullseye resonator, which redirects the in-plane emission towards the vertical. A second fraction, roughly half of the total for an emitter far from any mirror, is radiated downwards into the substrate and lost; this channel is addressed by the \gls{dbr}, which reflects it back towards the collection side. A residual fraction remains coupled to guided modes of the layered structure; this channel is minimized through the geometric design itself. This classification makes explicit why the two photonic structures developed in this work are complementary rather than redundant: each one targets a distinct loss mechanism, and only their combination addresses the full loss budget.
+
+\subsubsection{Purcell effect}
+\label{sec:purcell}
+
+\Cref{sec:excitation} anticipated that the spontaneous emission rate $\Gamma$ is not an intrinsic constant of the emitter: according to Fermi's golden rule, it is proportional to the local density of optical states available at the position and frequency of the transition. An environment that increases this density accelerates the emission; one that suppresses it inhibits it. The enhancement is quantified by the Purcell factor,
+\begin{equation}
+    F_P = \frac{\Gamma}{\Gamma_0}
+        = \frac{3}{4\pi^2}\left(\frac{\lambda}{n}\right)^{3}\frac{Q}{V},
+    \label{eq:purcell}
+\end{equation}
+
+where $\lambda$ is the free-space emission wavelength, $n$ is the refractive index at the emitter position, $Q$ is the cavity quality factor, $V$ is the mode volume, and $\Gamma_0$ denotes the emission rate in the corresponding homogeneous reference medium.
+
+A Purcell enhancement benefits a single-photon source in two distinct ways. It increases the number of photons emitted per unit time, contributing directly to the brightness of the source; and, by shortening the radiative lifetime, it allows the emission to compete more favorably with the dephasing processes discussed in \cref{sec:excitation}, thereby improving the indistinguishability of the emitted photons \cite{purcellSpontaneousEmissionProbabilities1946,senellartHighPerformanceSemiconductor2017}.
+
+A note of caution is nonetheless required regarding the structure studied in this work. The bullseye does not operate as a narrowband, high-$Q$ cavity. Instead, its comparatively broad spectral response makes the extraction performance less sensitive to moderate deviations in the emission wavelength of the \gls{qd} \cite{davancoCircularDielectricGrating2011,sapienzaNanoscaleOpticalPositioning2015}, as quantified in \cref{fig:dbr_final_response}. The dominant mechanism by which it improves the collected signal is the redirection of the spatial power distribution above the structure, not the acceleration of the emission; the Purcell enhancement it provides should therefore be regarded as a beneficial by-product rather than as the design goal.
+
+\subsection{\Acrfull{na} and power collection}
+\label{sec:na_farfield}
+
+Extracting a photon from the crystal is necessary but not sufficient: the photon must also be captured by the collection optics. Any objective lens or optical fiber accepts light only within a cone of half-angle $\theta_{\max}$, characterized by its numerical aperture,
+\begin{equation}
+    \text{NA} = n \sin\theta_{\max},
+    \label{eq:na}
+\end{equation}
+where $n$ is the refractive index of the collection medium (air, $n = 1$, in the present case). Typical microscope objectives offer numerical apertures of $0.65$--$0.85$ \cite{decusatisHandbookFiberOptic2011,novotnyPrinciplesNanoOptics2012}. In this work a collection aperture of $\text{NA} = 0.4$ is adopted as the design target, corresponding to a half-angle $\theta_{\max} = \arcsin(0.4) \approx \ang{23.6}$.
+
+The fraction of extracted light contained within this cone depends on the angular distribution $I(\theta)$ of the radiated power. A dipole in a homogeneous medium radiates the familiar broad, toroidal pattern, whose overlap with a narrow collection cone is poor, even the photons that do escape the crystal are spread over too wide an angular range to be collected efficiently. The second task of the photonic structure, beyond releasing the photons from the crystal, is therefore to reshape this distribution. As discussed in \cref{subsec:bullseye}, the bullseye resonator concentrates the upward-extracted power into a narrow, near-Gaussian lobe centered on the surface normal, increasing the fraction collected within the target \gls{na} of 0.4 \cite{davancoCircularDielectricGrating2011}.
+
+The connection between the upward-extracted power and the measured efficiency is quantitative. The extraction efficiency into a given aperture is the fraction of the angular power distribution contained within the collection cone,
+\begin{equation}
+    \eta_{\text{ext}}(\text{NA}) =
+    \frac{\displaystyle\int_0^{\theta(\text{NA})} I(\theta)\sin\theta \,
+    \mathrm{d}\theta}
+    {\displaystyle\int_0^{\pi} I(\theta)\sin\theta \, \mathrm{d}\theta},
+    \label{eq:ee_na}
+\end{equation}
+where the $\sin\theta$ factor accounts for the solid-angle metric.
+
+A directional structure concentrates the emitted power at small polar angles. The dependence of $\eta_{\mathrm{ext}}$ on the collection \gls{na} therefore indicates the aperture required to collect most of the upward-emitted power. This dependence is evaluated in \cref{ch:results}.
+\begingroup
+\renewcommand{\sectionmark}[1]{%
+  \markright{\thesection\quad PHOTONIC STRUCTURES FOR EXTRACTION}%
+}
+\section{Photonic structures for extraction enhancement}
+\label{sec:photonic_struct_4_extraction}
+\endgroup
+\phantomsection\label{RE2.1:inicio}
+
+As discussed in \cref{sec:ee}, total internal reflection limits photon extraction from a \gls{qd} embedded in a semiconductor. Only the fraction estimated in \cref{eq:escape_cone} can escape through the planar interface, and the finite collection \gls{na} further reduces the fraction of emitted power collected by the optical system. Improving the extraction efficiency therefore requires modifying the photonic environment of the emitter with two complementary objectives: redirecting the emission towards the collection cone (\cref{sec:na_farfield}) and, secondarily, accelerating the spontaneous emission through the Purcell effect (\cref{sec:purcell}). Two families of structures address these objectives from orthogonal directions: a bullseye-type resonator (circular Bragg grating), and a distributed Bragg reflector \gls{dbr} placed below the \gls{qd}. Both rest on the same physical principle: constructive interference in periodic dielectric structures, that is, the Bragg condition; which is presented in Section 3.3.1 before analyzing each structure separately (\cref{subsec:bullseye,subsec:dbr}) and their monolithic integration.
+
+\subsection{The Bragg condition}\label{sec:bragg-condition}
+
+A periodic dielectric structure of period $\Lambda$ reflects or diffracts a wave of wavelength $\lambda$ efficiently when the contributions coming from successive planes interfere constructively, that is, when the optical path difference is an integer multiple of $\lambda$. This general condition takes different forms depending on the relevant geometry.
+
+In a vertical stack (the DBR case), the periodicity is formed by pairs of high- and low-index layers, $n_H$ and $n_L$. The partial reflections at each interface add in phase when each layer has an optical thickness of a quarter wavelength,
+
+\begin{equation}
+    n_H d_H = n_L d_L = \frac{\lambda_B}{4},
+\end{equation}
+
+which corresponds to the Bragg wavelength
+
+\begin{equation}
+  \lambda_B = 2\,(n_H d_H + n_L d_L).
+\end{equation}
+
+At $\lambda_B$, the round-trip phase accumulated in one period makes all the reflections interfere constructively, giving rise to a band of high reflectivity (stopband or photonic bandgap) centered at $\lambda_B$ \cite{joannopoulosPhotonicCrystals2008,babicAnalyticExpressionsReflection1992}.
+
+In a lateral grating, as in the bullseye, the relevant field is a guided mode propagating radially in the \ce{AlGaSb} layer. Its propagation constant is
+
+\begin{equation}
+    \beta=\frac{2\pi}{\lambda}n_{\mathrm{eff}},
+\end{equation}
+
+where $n_{\mathrm{eff}}$ is the effective index of the slab mode. The grating, with period $\Lambda$, provides a reciprocal lattice vector $G=2\pi/\Lambda$ and changes the in-plane propagation constant according to
+
+\begin{equation}
+    \beta'=\beta-mG,
+\end{equation}
+
+where $m$ is the diffraction order.
+
+For first-order diffraction, $m=1$, vertical out-coupling occurs when the remaining in-plane propagation constant is approximately zero,
+
+\begin{equation}
+    \beta-G\approx0.
+\end{equation}
+
+For second-order diffraction, $m=2$, radial back-reflection occurs when
+
+\begin{equation}
+    \beta-2G=-\beta.
+\end{equation}
+
+Both conditions are satisfied when $G=\beta$, corresponding to
+
+\begin{equation}
+    \Lambda=\frac{\lambda}{n_{\mathrm{eff}}}.
+\end{equation}
+
+Therefore, the same grating period provides first-order vertical out-coupling and second-order radial Bragg  \cite{davancoCircularDielectricGrating2011}. The bullseye combines these two processes to confine the field around the central disk while directing part of the emitted power towards the collection optics.
+
+\subsection{Bullseye resonators}\label{subsec:bullseye}
+
+A bullseye resonator, or \gls{cbg}, consists of a central disk, where the QD is located, surrounded by a set of concentric rings etched into the semiconductor bulk with period $\Lambda$. The geometric parameters that define it are the period $\Lambda$, the fill factor $\mathrm{FF}$ (fraction of the period occupied by the non-etched semiconductor), the number of rings $N$, the etching depth and the bullseye layer thickness, in addition to the radius of the central disk.
+
+Its operation combines the two mechanisms described in \cref{sec:bragg-condition}. On the one hand, the rings act as a radial Bragg mirror ($m=2$) that confines a mode of low modal volume $V$ in the central region; the QD, coupled to this mode, experiences an acceleration of its emission rate quantified by the Purcell factor of \cref{eq:purcell}.
+
+The role of each design parameter can be understood from these mechanisms \cite{davancoCircularDielectricGrating2011,xiongEfficientGenerationSingle2023,hekmatiBullseyeDielectricCavities2023}. The period $\Lambda$ sets the operating wavelength through the Bragg condition and must be adjusted to the effective index of the AlGaSb. The fill factor $\mathrm{FF}$ governs the reflectivity per ring and, above all, the shaping of the far field: it controls the trade-off between the strength of the confinement and the cleanliness of the radiation pattern (appearance of secondary lobes). The number of rings $N$ increases the reflectivity and the $Q$. The radius of the central disk tunes the mode resonance onto the QD transition. Finally, the etching depth and the structure's layer thickness determine $n_{\mathrm{eff}}$ and the vertical confinement, while the vertical position of the QD becomes relevant when a bottom mirror exists (Section 3.3.3), since it must coincide with an antinode of the field.
+
+In this work, the bullseye structure is designed on an AlGaSb layer for emission at $1550\,\mathrm{nm}$ (\cref{fig:simulation_geometry}). The GaSb/AlGaSb platform brings to the C-band a concept extensively validated in the \ce{InAs}/\ce{GaAs} system ($n \approx 3.4$) \cite{sapienzaNanoscaleOpticalPositioning2015,sittigThinfilmInGaAsMetamorphic2022,nawrathBrightSourcePurcellEnhanced2023}, with the advantage of reaching \SI{1550}{\nano\meter} intrinsically, without resorting to strain engineering.
+
+\subsection{Distributed Bragg reflectors (DBR)}\label{subsec:dbr}
+
+A DBR is a planar stack of alternating high- and low-index layers, each with quarter-wave thickness, which constitutes a mirror of very high reflectivity around $\lambda_B$. In the proposed device, the DBR is monolithic and is grown epitaxially below the bullseye layer using AlSb/GaSb pairs. Its function is twofold: to reflect upwards the half of the dipole radiation that the QD emits towards the substrate ---which, with the right phase, can nearly double the collected power--- and to form, together with the upper interface, a vertical microcavity that reinforces the directionality.
+
+The peak reflectivity, for $N$ pairs between an incident medium $n_i$ and a substrate $n_t$, follows the expression
+
+\begin{equation}
+    R = \left[\frac{1 - \dfrac{n_t}{n_i}\left(\dfrac{n_L}{n_H}\right)^{2N}}{1 + \dfrac{n_t}{n_i}\left(\dfrac{n_L}{n_H}\right)^{2N}}\right]^{2},
+\end{equation}
+
+from which it follows that $R \to 1$ as $N$ increases, the faster the larger the index contrast $n_H/n_L$. The spectral width of the high-reflectivity band is given by
+
+\begin{equation}
+    \frac{\Delta\lambda_{\mathrm{stop}}}{\lambda_B} = \frac{4}{\pi}\arcsin\!\left(\frac{n_H - n_L}{n_H + n_L}\right),    
+\end{equation}
+
+so that a high contrast provides a wide stopband robust against fabrication errors, in addition to requiring fewer pairs for a given reflectivity \cite{babicAnalyticExpressionsReflection1992}. Within the \ce{GaSb}/\ce{Al_xGa_{1-x}Sb} material family, increasing the aluminum content reduces the refractive index of the low-index layer. The limiting composition \(x=1\), corresponding to \ce{AlSb}, was therefore selected to maximize the optical contrast with \ce{GaSb}. At \SI{1550}{\nano\meter}, the refractive indices used in this work are \(n_{\ce{GaSb}}\approx4.01\) and \(n_{\ce{AlSb}}\approx3.25\), giving \(\Delta n\approx0.76\). In addition to this optical advantage, the relatively small lattice mismatch between \ce{AlSb} and \ce{GaSb}, approximately \SI{0.65}{\percent}, allows the proposed multilayer stack to remain compatible with epitaxial growth \cite{polyanskiyRefractiveindexinfoDatabaseOptical2024,lambertHighReflectivity1551994,matthewsDefectsEpitaxialMultilayers1974}. The material composition was therefore fixed before the numerical optimization, while the layer thicknesses and number of pairs were subsequently optimized as described in \cref{sec:results_dbr}.
+
+
+The most critical aspect of the design is not only how much power the \gls{dbr} reflects, but also the phase of the reflected field. A DBR does not reflect at a single plane: the field penetrates an effective depth of the order of
+
+\begin{equation}
+    L_{\mathrm{pen}} \sim \frac{\lambda_B}{4\,\Delta n}, \qquad \Delta n = n_H - n_L,    
+\end{equation}
+
+so that the mirror behaves as a reflector located a distance $L_{\mathrm{pen}}$ inside the stack and contributes a wavelength-dependent reflection phase $\varphi_{\mathrm{DBR}}(\lambda)$ \cite{babicAnalyticExpressionsReflection1992}. Constructive interference between the direct and reflected emission requires the \gls{qd} to be positioned at a field antinode. This occurs when the total round-trip phase satisfies
+
+\begin{equation}
+    2\,k\,n_{\mathrm{eff}}\,h_{\mathrm{sub}} + \varphi_{\mathrm{DBR}}(\lambda) = 2\pi m,
+\end{equation}
+
+which fixes the thickness of the spacer $h_{\mathrm{sub}}$ between the QD and the DBR.
+
+A fundamental design consideration follows from this. At the exact center of the stopband and with layers of exact quarter-wave thickness, $\varphi_{\mathrm{DBR}}$ is stationary (it takes the value $0$ or $\pi$ depending on the termination of the stack) and $h_{\mathrm{sub}}$ is well defined and independent of $N$. However, if the layers deviate from the quarter wave or if the QD line falls away from the center of the \textit{stopband}, $\varphi_{\mathrm{DBR}}$ varies strongly with the wavelength and with the number of pairs, shifting the position of the antinode and modulating the coupling to the QD. Under these conditions, the effective reflectivity seen by the emitter (and, with it, the EE) ceases to grow monotonically with $N$ and exhibits oscillations. %The correct design practice therefore consists of fixing the thicknesses to the exact quarter wave at the target wavelength, centring the \textit{stopband} on the QD transition and co-optimising $h_{\mathrm{sub}}$ taking $\varphi_{\mathrm{DBR}}$ into account; an analysis of the reflection phase using the transfer matrix method (TMM) makes it possible to verify that $\varphi_{\mathrm{DBR}}$ is stationary before sweeping $N$.
+
+Overall, the optimized structure stacks the bullseye resonator, which confines the field laterally and shapes the radiation pattern; on top of the AlSb/GaSb DBR, which acts as a vertical mirror; so that both effects combine to maximize the directional extraction efficiency of single photons at $1550\,\mathrm{nm}$.
+
+\begingroup
+\renewcommand{\sectionmark}[1]{%
+  \markright{\thesection\quad ELECTROMAGNETIC SIMULATION}%
+}
+\section[Electromagnetic simulation: FDTD method]{Electromagnetic simulation: FDTD method}\label{sec:fdtd}
+\endgroup
+
+
+The structures described in \cref{sec:photonic_struct_4_extraction}---an bullseye resonator combined with a monolithic \gls{dbr}, with an emitter embedded in a \ce{AlGaSb} layer---do not admit a closed analytical solution for the \gls{ee}. Their optical response must therefore be obtained by solving Maxwell's equations in a three-dimensional, inhomogeneous dielectric medium containing a localized source and open boundaries. Among the available numerical methods, this work employs the \acrfull{fdtd} method \cite{yeeNumericalSolutionInitial1966}. The implementation in RSoft FullWAVE \cite{synopsysinc.FULLWAVEUserGuide2021} is detailed in \cref{ch:methods}; the present section introduces the fundamentals of the method.
+
+\paragraph*{Maxwell's equations in the time domain.}
+In a linear, isotropic and non-magnetic dielectric medium, the electromagnetic field is governed by Maxwell's curl equations,
+
+\begin{align}
+    \mu_0\frac{\partial\mathbf{H}}{\partial t}
+    &= -\nabla\times\mathbf{E},
+    \label{eq:maxwell-faraday}\\
+    \varepsilon_0\varepsilon_r(\mathbf{r})
+    \frac{\partial\mathbf{E}}{\partial t}
+    &= \nabla\times\mathbf{H}-\mathbf{J},
+    \label{eq:maxwell-ampere}
+\end{align}
+
+where $\mathbf{E}$ and $\mathbf{H}$ are the electric and magnetic fields, respectively; $\varepsilon_0$ and $\mu_0$ are the vacuum permittivity and permeability; $\varepsilon_r(\mathbf{r})$ is the position-dependent relative permittivity; and $\mathbf{J}$ is the current density associated with the electromagnetic source \cite{yeeNumericalSolutionInitial1966,schneiderUnderstandingFDTD2010}.
+
+The spatial dependence of $\varepsilon_r$ represents the interfaces between
+the materials forming the device. In the present model, these interfaces
+include the \ce{GaSb}, \ce{AlGaSb} and \ce{AlSb} layers, together with the air
+regions introduced by the etched bullseye pattern.
+
+The \gls{fdtd} method replaces the spatial and temporal derivatives in
+\cref{eq:maxwell-faraday,eq:maxwell-ampere} with finite-difference
+approximations. The electromagnetic fields can then be updated iteratively
+from their values at preceding time steps.
+
+\paragraph*{The Yee grid.}
+
+The spatial discretization commonly used in the \gls{fdtd} method is based
+on the Yee cell. The electric- and magnetic-field components are staggered
+within each cell rather than being evaluated at the same position. The
+components of $\mathbf{E}$ are placed along the cell edges, whereas those of
+$\mathbf{H}$ are located at the centers of the cell faces. This arrangement
+provides a direct finite-difference representation of the curl operators in
+Maxwell's equations.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figures/yee cell.png}
+    \caption[Yee grids for two- and three-dimensional simulations]{Yee grids for two- and three-dimensional \gls{fdtd} simulations \cite{yeeNumericalSolutionInitial1966}. Redrawn and adapted from \cite{fdominecFDTDYeeGrid2015} under the CC BY-SA 4.0 license.}
+    \label{fig:FDTD-Yee-grid}
+\end{figure}
+
+As illustrated in \cref{fig:FDTD-Yee-grid}, the components of
+$\mathbf{H}$ are displaced by half a cell with respect to the components of
+$\mathbf{E}$. The fields are also staggered in time. The electric field is
+evaluated at integer time steps,
+
+\begin{equation}
+    t_E=n\Delta t,
+    \label{eq:yee-electric-time}
+\end{equation}
+
+whereas the magnetic field is evaluated half a time step later,
+
+\begin{equation}
+    t_H=\left(n+\frac{1}{2}\right)\Delta t.
+    \label{eq:yee-magnetic-time}
+\end{equation}
+
+This produces a leapfrog update scheme: the magnetic field is first
+calculated from the known electric field, after which the updated magnetic
+field is used to calculate the electric field at the following time step.
+Repeating this procedure propagates the electromagnetic solution through
+the simulation domain.
+
+The spatial discretization must be sufficiently fine to resolve both the
+wavelength inside the highest-index material and the smallest geometrical
+features of the structure. An excessively coarse mesh introduces numerical
+dispersion, causing the simulated propagation velocity to depend
+artificially on the grid resolution and propagation direction. Conversely,
+a finer mesh increases the required memory and computation time.
+
+The temporal step cannot be selected independently of the spatial mesh. For
+a three-dimensional orthogonal grid, numerical stability requires the
+Courant--Friedrichs--Lewy condition \cite{synopsysinc.FULLWAVEUserGuide2021}
+
+\begin{equation}
+    \Delta t \leq
+    \frac{1}{
+        c\sqrt{
+        \left(\dfrac{1}{\Delta x}\right)^2+
+        \left(\dfrac{1}{\Delta y}\right)^2+
+        \left(\dfrac{1}{\Delta z}\right)^2
+        }
+    },
+    \label{eq:courant-condition}
+\end{equation}
+
+where $c$ is the speed of light in vacuum and $\Delta x$, $\Delta y$ and $\Delta z$ are the cell dimensions . In the simulations performed in this work, RSoft FullWAVE automatically selected a time step satisfying this stability condition.
+
+\paragraph*{Boundary conditions.}
+Because the device radiates into an open environment, the finite computational domain must reduce artificial reflections from its outer boundaries. For this purpose, the domain is surrounded by \glspl{pml} \cite{berengerPerfectlyMatchedLayer1994}. These absorbing regions attenuate outgoing electromagnetic waves before they reach the edge of the numerical domain, thereby reducing spurious reflections over a broad range of incidence angles and frequencies.
+
+The bullseye geometry and the orientation of the in-plane dipole also provide two compatible mirror-symmetry planes. Antisymmetric boundary conditions were imposed on these planes, allowing only one quarter of the complete structure to be simulated. The power corresponding to the full device was subsequently reconstructed using the appropriate symmetry factor (multiplying by $4$).
+
+\paragraph*{A classical dipole as a source.}
+The \gls{qd} is represented in the electromagnetic model as an oscillating electric dipole. This approximation is justified because its characteristic dimensions, of the order of tens of nanometers, are much smaller than its emission wavelength of approximately $\SI{1550}{\nano\meter}$. At this
+scale, the radiated field is dominated by the electric-dipole contribution, and the emitter can be treated as a localized source whose response is
+determined primarily by its electric dipole moment \cite{novotnyPrinciplesNanoOptics2012,leguayUnveilingElectronicStructure2024}.
+
+\paragraph*{Extraction of the figures of merit.}
+The \gls{ee} into a collection aperture is defined as the fraction of the
+total emitted power that crosses the collection surface within the
+corresponding \gls{na},
+
+\begin{equation}
+    \eta_{\mathrm{ext}}
+    =
+    \frac{P_{\mathrm{NA}}}{P_{\mathrm{tot}}},
+    \label{eq:ee-definition}
+\end{equation}
+
+where $P_{\mathrm{NA}}$ is the power collected within the selected \gls{na}
+and $P_{\mathrm{tot}}$ is the total power emitted by the source. The collected
+power is obtained from the normal component of the time-averaged Poynting
+vector over the corresponding circular region $A_{\mathrm{col}}$,
+
+\begin{equation}
+    P_{\mathrm{NA}}
+    =
+    \iint_{A_{\mathrm{col}}}
+    \left\langle\mathbf{S}\right\rangle
+    \cdot\hat{\mathbf{n}}\,\mathrm{d}A,
+    \label{eq:collected-power-surface}
+\end{equation}
+
+where $\hat{\mathbf{n}}$ is the outward normal to the monitor plane. The
+numerical evaluation of \cref{eq:collected-power-surface} from the discrete
+monitor data is described in \cref{ch:methods}.

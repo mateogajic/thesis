@@ -1,0 +1,189 @@
+\phantomsection\label{RE1.2:inicio}
+
+This chapter describes how the photonic structures introduced in \cref{ch:theory} were modeled and optimized. While \cref{sec:fdtd} presented the \gls{fdtd} method in general terms, the following sections specify the concrete geometry simulated, the configuration of the electromagnetic solver, and the procedure followed to explore the parameter space and identify the optimal design.
+
+\section{System description and simulation geometry}
+\label{sec:system_description}
+% --- Visión general de la estructura -------------------------
+The simulated device reproduces the following architecture. From bottom to top, it comprises a \ce{GaSb} substrate and buffer, a distributed Bragg reflector, a lower \ce{AlGaSb} spacer, the \ce{GaSb} quantum dot acting as the emitter, an upper \ce{AlGaSb} region, and the bullseye resonator patterned into the surface. Photon extraction is collected from the top of the structure, towards the upper half-space. The complete cross-section, together with the relevant geometric quantities, is shown in \cref{fig:simulation_geometry}.
+
+
+\begin{figure}[p]
+    \vfill
+    \begin{subfigure}{\textwidth}
+        \centering
+        \input{Figures/device_stack.tex}
+        \caption{Device from the side}
+        \label{fig:simulation_geometry_1}
+    \end{subfigure}
+    %\hspace{2cm}
+    \vfill
+    \begin{subfigure}{\textwidth}
+        \centering
+        \input{Figures/device_topView.tex}
+        \caption{Top view of the device}
+        \label{fig:simulation_geometry_2}
+    \end{subfigure}
+    \vfill
+    \caption{Cross-section of the simulated structure, indicating the bullseye and \gls{dbr} geometric parameters. The \gls{qd} is modeled as an in-plane electric dipole located at the center of the active layer.}
+    \label{fig:simulation_geometry}
+\end{figure}
+
+
+% --- Parámetros geométricos ----------------------------------------
+The geometry is fully described by the set of parameters listed in \cref{tab:parameter_definitions}.
+The bullseye resonator is defined by the ring period~$P$, the filling factor~$FF$, the etching depth~$ED$ and the central-disk diameter~$D_c$. Below the active layer, the \gls{dbr} is described by the thicknesses of its alternating \ce{AlSb} and \ce{GaSb} layers, $H_{AlSb}$ and $H_{GaSb}$, the number of pairs~$N$, and the spacer height~$H_{sub}$ separating the \gls{qd} from the first reflector layer.
+
+The \gls{dbr} composition was fixed before the parameter sweeps. \ce{GaSb} was used as the high-index material and \ce{AlSb}, corresponding to the \(x=1\) limit of \ce{Al_xGa_{1-x}Sb}, as the low-index material \cite{lambertHighReflectivity1551994,polyanskiyRefractiveindexinfoDatabaseOptical2024}.
+The subsequent optimization therefore varied the layer thicknesses and
+the number of pairs, but not the alloy composition.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{
+        c
+        >{\raggedright\arraybackslash}m{7.5cm}
+        c
+    }
+        \toprule
+        \textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{bullseye resonator}} \\
+        \midrule
+        $P$    & Period of the concentric rings                      & \si{\micro\meter} \\
+        $FF$   & Fill factor (solid fraction per period)             & --                \\
+        $H_b$  & Height of the bullseye etched layer\tnote{a}         & \si{\micro\meter} \\
+        $ED$   & Etching depth\tnote{a}                               & \si{\micro\meter} \\
+        $D_c$  & Diameter of the central disk                        & \si{\micro\meter} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Distributed Bragg reflector (DBR)}} \\
+        \midrule
+        $H_{AlSb}$ & Thickness of the \ce{AlSb} layers                & \si{\micro\meter} \\
+        $H_{GaSb}$ & Thickness of the \ce{GaSb} layers                & \si{\micro\meter} \\
+        $N$        & Number of DBR layer pairs                       & --                \\
+        $H_{sub}$  & Spacer height between the \gls{qd} and the \gls{dbr}  & \si{\micro\meter} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Geometric parameters of the bullseye resonator and the distributed Bragg reflector used in the simulations.}
+    \label{tab:parameter_definitions}
+\end{table}
+
+% --- Índices de refracción -----------------------------------------
+The optical properties of the materials were defined through their refractive indices at the emission wavelength of \SI{1.55}{\micro\meter}, listed in \cref{tab:refractive_indices} \cite{polyanskiyRefractiveindexinfoDatabaseOptical2024}. The values correspond to the alloy composition \ce{Al_xGa_{1-x}Sb} with $x = 0.1$.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{
+        >{\raggedright\arraybackslash}m{3.5cm}
+        c
+        c
+    }
+        \toprule
+        \textbf{Material} & \textbf{Refractive index, $n$} & \textbf{Role} \\
+        \midrule
+        \ce{GaSb}   & \num{4.01} & QD, DBR high-index layers, substrate \\
+        \ce{AlGaSb} & \num{3.861} & Spacers, bullseye layer \\
+        \ce{AlSb}   & \num{3.25} & DBR low-index layers \\
+        \bottomrule
+    \end{tabular}
+    \caption{Refractive indices of the materials at \SI{1.55}{\micro\meter} used in the simulations \cite{polyanskiyRefractiveindexinfoDatabaseOptical2024}, together with their role in the device.}
+    \label{tab:refractive_indices}
+\end{table}
+
+
+% --- Dominio de simulación -----------------------------------------
+The structure was embedded in a finite simulation domain bounded by perfectly matched layers (PML) on all sides, which absorb outgoing radiation and prevent unrealistic reflections from the domain boundaries \cite{berengerPerfectlyMatchedLayer1994}. The lateral and vertical extent of the domain was chosen as a compromise between capturing the full spatial decay of the emitted field and keeping the computational cost tractable.
+
+% --- Fuente: el dipolo ---------------------------------------------
+The quantum dot was modeled as an electric dipole source placed at the center of the active layer. The dipole was oriented in the plane perpendicular to the growth direction. The emission was centered at the C-band wavelength of \SI{1.55}{\micro\meter}.
+
+% --- Simetría -------------------------------------------------------
+The symmetry of the bullseye structure was exploited to reduce the computational domain. By simulating only a fraction of the full geometry and applying the appropriate symmetry boundary conditions, the required memory and simulation time were significantly reduced. The total emitted and extracted power was then recovered by scaling the power computed over the reduced domain by the corresponding symmetry factor.\footnote{A symmetry factor of 1 corresponds to the full structure, 2 to half the structure (one symmetry plane), and 4 to a quarter (two orthogonal planes).} This factor is applied during post-processing, as described in \cref{sec:optimization_protocol}.
+
+\section{RSoft FullWAVE: configuration and monitors}
+\label{sec:rsoft_config}
+
+% --- Mallado --------------------------------------------------------
+The simulations were carried out in RSoft FullWAVE\footnote{Version 2024.09-SP2-1, Synopsys Inc. License provided by the research group at \glsentrylong{ntc}, UPV.}, which implements the \gls{fdtd} method. %on a Yee grid. 
+A uniform spatial discretization of $\Delta x = \Delta y = \Delta z = \SI{0.025}{\micro\meter}$ was used throughout the domain. Inside the high-index \ce{GaSb} ($n \approx 4.01$), the effective wavelength is $\lambda / n \approx \SI{0.38}{\micro\meter}$, so this grid provides approximately $15$ points per wavelength in the most demanding region of the structure, comfortably above the threshold required for an accurate representation of the field \cite{schneiderUnderstandingFDTD2010,synopsysinc.FULLWAVEUserGuide2021}.
+
+
+% --- Fuente temporal -----------------------------------------------
+The dipole source was excited with a \gls{cw}. The simulation was run for a sufficient number of time steps to allow the field to decay and the monitored quantities to converge.
+
+% --- Monitores ------------------------------------------------------
+A spatial power monitor was placed \SI{2}{\micro\meter} above the structure to record the upward-propagating power. This square monitor was cropped in the post processing to define a circular area (\cref{fig:power_dist}), consistent with the circularly symmetric collection geometry of an objective lens, so that the recorded power could later be integrated. %as a function of the collection \gls{na}.
+The raw output of this monitor (a \texttt{.dat} file containing the power distribution over the monitor plane) constitutes the primary input to the post-processing routine described in the following section.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Figures/Power_distribution.pdf}
+    \caption{Power distribution at the plane of the lens for the optimized design.}
+    \label{fig:power_dist}
+\end{figure}
+
+\paragraph*{Numerical evaluation of the collected power.}
+In RSoft FullWAVE, the dipole source was configured using \emph{Unit Power}. Therefore, $P_{\mathrm{tot}}=1$ in the simulation normalization \cite{synopsysinc.FULLWAVEUserGuide2021}.
+
+The surface integral in \cref{eq:collected-power-surface} was evaluated over the discrete monitor grid using the rectangular Riemann sum
+
+\begin{equation}
+    \eta_{\mathrm{ext}}
+    \approx
+    f_{\mathrm{sym}}
+    \sum_{i,j}
+    P_{ij}M_{ij}\,\Delta x\,\Delta y,
+    \label{eq:ee-discrete}
+\end{equation}
+
+where $P_{ij}$ is the normal power-flux density at each monitor point, $M_{ij}$ is the circular mask defining the collection aperture and $f_{\mathrm{sym}}$ accounts for the quarter-domain used in the simulation. After applying the mask and the symmetry factor, the sum is implemented in the post-processing routine as \texttt{sum(power(:))*dx*dy}.
+
+
+% --- Recursos computacionales --------------------------------------
+The simulations were executed on an Intel Xeon Gold~6348 server (28~physical cores, 56~logical threads). Parameter sweeps were managed and parallelized using RSoft MOST, which distributes the individual simulations of a sweep across the available cores.
+
+\section{Parameter space and optimization protocol}
+\label{sec:optimization_protocol}
+
+% --- El espacio de parámetros --------------------------------------
+The design of the structure involves several geometric parameters whose combined effect on the extraction efficiency cannot be evaluated independently. A simultaneous exhaustive search over all of them is computationally prohibitive: sweeping $n$ parameters with $m$ values each requires of the order of $m^n$ simulations. To keep the problem tractable, the optimization was carried out following a staged protocol that progressively narrows the parameter space, summarized in \cref{fig:optimization_flow}.
+
+\begin{figure}[hbt]
+    \centering
+    \input{Figures/optimisation_process.tex}    
+    \caption{Optimization protocol followed in this work. Individual parameter sweeps provide a first estimate of the optimum, which is then refined through paired (two-dimensional) sweeps; finally, the \gls{dbr} is introduced and optimized.}
+    \label{fig:optimization_flow}
+\end{figure}
+
+% --- Definición de la figura de mérito -----------------------------
+The figure of merit used throughout the optimization was the photon extraction efficiency evaluated at a fixed collection $\text{NA}=0.4$. This single scalar quantity allows different configurations to be compared unambiguously. 
+
+% --- Etapa 1: barridos individuales --------------------------------
+\subsection*{Stage 1: individual parameter sweeps}
+
+In the first stage, each geometric parameter was varied individually while the remaining parameters were held fixed at an initial reference value.
+This provides a first characterization of the sensitivity of the extraction efficiency to each parameter and an initial estimate of its optimal value.
+
+This sequential approach is computationally inexpensive, but it carries an inherent limitation: by varying one parameter at a time, it cannot capture any coupling between parameters. If two parameters jointly influence the same physical mechanism, the optimal value found by varying them independently need not coincide with the true optimum of the combined space. This limitation directly motivates the second stage.
+
+% --- Etapa 2: barridos dobles --------------------------------------
+\subsection*{Stage 2: paired parameter sweeps}
+
+To account for parameter coupling, selected pairs of parameters were swept simultaneously, producing two-dimensional efficiency maps. The pairs were chosen on physical grounds, grouping together parameters expected to influence the same mechanism (i.e. $P \times FF$, $ED \times Z_{QD}$)
+During these sweeps, the remaining parameters were held at the optimal values obtained in Stage~1.
+
+The comparison between the optimal configuration found in this stage and of Stage~1 constitutes one of the central methodological results of this work, and is analyzed in detail in \cref{sec:results_double}.
+
+% --- Etapa 3: introducción del DBR ---------------------------------
+\subsection*{Stage 3: introduction of the DBR}
+
+Once the bullseye geometry had been optimized, the \gls{dbr} was introduced below the active layer to reflect the downward-emitted photons back towards the collection side. The thicknesses of the \ce{AlSb} and \ce{GaSb} layers, the number of pairs~$N$ and the spacer height~$H_{sub}$ were then optimized.
+% --- Post-procesado -------------------------------------------------
+\subsection*{Post-processing}
+
+For every simulation, the power recorded by the circular monitor was processed with a custom MATLAB routine. The routine reads the \texttt{.dat} output file, applies the symmetry factor to recover the total power, restricts the integration to the area corresponding to the desired collection \gls{na}, and computes the extraction efficiency by rectangular numerical integration of the power over that area. The same routine generates the efficiency curves and two-dimensional maps presented in \cref{ch:results}. The MATLAB scripts developed for the post-processing and optimization of the simulated structures are publicly available in an archived repository \cite{gajicBullseyeDBROptimization2026}.
+
+\phantomsection\label{RE1.2:fin}
+\phantomsection\label{RE2.1:fin}

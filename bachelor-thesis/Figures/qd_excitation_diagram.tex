@@ -1,0 +1,90 @@
+% ----------------------------- colors -----------------------------
+\definecolor{cElec}{HTML}{1F6FB2} % electron levels (conduction)
+\definecolor{cHole}{HTML}{922B21} % hole levels (valence)
+\definecolor{cPump}{HTML}{2E8B57} % pump laser
+\definecolor{cRecomb}{HTML}{D64545} % radiative recombination
+\definecolor{cPhoton}{HTML}{E8742C} % emitted single photon
+\definecolor{cRelax}{HTML}{6E6E6E} % phonon relaxation
+
+% ----------------------------- styles -----------------------------
+\tikzset{
+  elev/.style   = {cElec, line width=1.2pt},
+  holev/.style  = {cHole, line width=1.2pt},
+  ground/.style = {line width=2pt},
+  pump/.style   = {cPump, line width=1.8pt, -{Latex[length=3.4mm,width=2.6mm]}},
+  relax/.style  = {cRelax, line width=0.9pt, dashed, -{Latex[length=2mm]}},
+  recomb/.style = {cRecomb, line width=1.8pt, -{Latex[length=3.2mm]}},
+  photon/.style = {cPhoton, line width=1.3pt, decorate,
+                   decoration={snake, amplitude=1.3mm, segment length=3.1mm, post length=2.4mm},
+                   -{Latex[length=2.8mm]}},
+}
+
+\begin{tikzpicture}[line join=round]
+
+  % ----- geometry -----
+  \def\xL{2.9}\def\xR{5.6}         % discrete-level span
+  \def\cxL{1.1}\def\cxR{7.5}       % continuum span
+
+  % ----- energy axis -----
+  \draw[-{Latex[length=3mm]},line width=1pt] (0.55,-0.2) -- (0.55,8.35);
+  \node[rotate=90,font=\large] at (0.05,4.0) {Energy ($E$)};
+
+  % ----- continuum bands (barrier / wetting layer) -----
+  \fill[cElec!10] (\cxL,4.585) rectangle (\cxR,8.0);
+  \draw[cElec!55,line width=1pt] (\cxL,6.6) -- (\cxR,6.6);
+  \node[cElec!75!black,font=\small] at ({(\cxL+\cxR)/2},7.55) {Conduction band};
+
+  \fill[cHole!10] (\cxL,-0.1) rectangle (\cxR,2.6);
+  \draw[cHole!55,line width=1pt] (\cxL,0.7) -- (\cxR,0.7);
+  \node[cHole!80!black,font=\small] at ({(\cxL+\cxR)/2},0.28) {Valence band};
+
+  % ----- discrete QD electron levels -----
+  \draw[elev]            (\xL,6.0) -- (\xR,6.0);  \node[cElec,font=\small,anchor=west] at (\xR+0.1,6.0){$e_3$};
+  \draw[elev]            (\xL,5.35)-- (\xR,5.35); \node[cElec,font=\small,anchor=west] at (\xR+0.1,5.35){$e_2$};
+  \draw[elev,ground]     (\xL,4.6) -- (\xR,4.6);  \node[cElec,font=\small,anchor=west] at (\xR+0.1,4.6){$e_1$};
+
+  % ----- discrete QD hole levels -----
+  \draw[holev,ground]    (\xL,2.6) -- (\xR,2.6);  \node[cHole,font=\small,anchor=west] at (\xR+0.1,2.6){$hh_1$};
+  \draw[holev]           (\xL,1.95)-- (\xR,1.95); \node[cHole,font=\small,anchor=west] at (\xR+0.1,1.95){$hh_2$};
+  \draw[holev]           (\xL,1.35)-- (\xR,1.35); \node[cHole,font=\small,anchor=west] at (\xR+0.1,1.35){$hh_3$};
+
+  % ===================== (1) PUMP =====================
+  \draw[pump] (1.75,0.55) -- (1.75,7.0);
+  \node[cPump,font=\small,rotate=90,anchor=south] at (1.45,3.8) {Pump (above-band)};
+
+  % ===================== (2) RELAXATION =====================
+  % electrons cascade down to e1
+  \draw[relax] (3.45,6.55) -- (3.45,6.08);
+  \draw[relax] (3.45,5.93) -- (3.45,5.43);
+  \draw[relax] (3.45,5.28) -- (3.45,4.70);
+  % holes relax up to hh1
+  \draw[relax] (3.45,0.75) -- (3.45,1.28);
+  \draw[relax] (3.45,1.43) -- (3.45,1.88);
+  \draw[relax] (3.45,2.03) -- (3.45,2.52);
+  \node[cRelax,font=\small\itshape,anchor=west] at (3.65,5.65) {relaxation};
+  \node[cRelax,font=\small\itshape,anchor=west] at (3.65,1.05) {relaxation};
+
+  % ===================== carriers on ground levels =====================
+  \fill[cElec] (4.55,4.6) circle (0.13);                              % electron
+  \draw[cElec,line width=0.8pt] (4.55,4.6) circle (0.13);
+  \node[white,font=\scriptsize] at (4.55,4.6) {$-$};
+  \draw[cHole,line width=1.1pt,fill=white] (4.55,2.6) circle (0.13);  % hole
+  \node[cHole,font=\scriptsize] at (4.55,2.6) {$+$};
+
+  % ===================== (3) RADIATIVE RECOMBINATION =====================
+  \draw[recomb] (4.55,4.43) -- (4.55,2.78);
+  \node[cRecomb,font=\small,anchor=east,align=right] at (4.35,3.6) {radiative\\recombination};
+
+  % ===================== (4) SINGLE PHOTON =====================
+  \draw[photon] (4.7,3.6) -- (7.4,3.6);
+  \node[cPhoton,font=\small,anchor=south] at (6.05,3.78) {single photon ($\hbar\omega$)};
+
+  % ----- small legend -----
+  \begin{scope}[shift={(8,2.25)}]
+    \fill[cElec] (0,0) circle (0.1); \draw[cElec,line width=0.7pt] (0,0) circle (0.1);
+    \node[font=\scriptsize,anchor=west] at (0.18,0) {electron};
+    \draw[cHole,line width=1pt,fill=white] (0,-0.42) circle (0.1);
+    \node[font=\scriptsize,anchor=west] at (0.18,-0.42) {hole};
+  \end{scope}
+
+\end{tikzpicture}

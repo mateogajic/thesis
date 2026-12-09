@@ -1,0 +1,90 @@
+\definecolor{cStage1}{RGB}{210,230,245}
+\definecolor{cStage2}{RGB}{255,228,196}
+\definecolor{cStage3}{RGB}{220,235,205}
+\definecolor{cBorder1}{RGB}{60,110,160}
+\definecolor{cBorder2}{RGB}{200,120,40}
+\definecolor{cBorder3}{RGB}{90,140,60}
+\definecolor{cArrow}{RGB}{80,80,80}
+
+\begin{tikzpicture}[
+    font=\sffamily,
+    node distance=6mm,
+    box/.style = {
+        draw, rounded corners=2pt, line width=0.9pt,
+        minimum width=30mm, minimum height=9mm,
+        align=center, font=\sffamily\small
+    },
+    arr/.style = {
+        -{Stealth[length=2.2mm]}, line width=0.9pt, cArrow
+    },
+    stagelabel/.style = {
+        font=\sffamily\bfseries\small, align=center
+    }
+]
+\centering
+% ============================================================
+% ETAPA 1: SWEEPS 1D
+% ============================================================
+\node[box, fill=cStage1, draw=cBorder1] (p1)  {$P$};
+\node[box, fill=cStage1, draw=cBorder1, below=of p1]  (ff1) {$FF$};
+\node[box, fill=cStage1, draw=cBorder1, below=of ff1] (ed1) {$ED \,(=H_b)$};
+\node[box, fill=cStage1, draw=cBorder1, below=of ed1] (dc1) {$D_c$};
+
+\draw[draw=cBorder1, line width=1.1pt, rounded corners=3pt]
+    ($(p1.north west)+(-3mm,3mm)$) rectangle ($(dc1.south east)+(3mm,-3mm)$);
+\node[stagelabel, cBorder1] at ($(p1.north)+(0,9mm)$) {Stage 1\\Individual sweeps};
+
+% ============================================================
+% RESULTADO INTERMEDIO 1 (Justo debajo de la Etapa 1)
+% ============================================================
+% Usamos below=15mm desde dc1 para dar espacio debajo del marco
+\node[box, fill=gray!8, draw=gray!60, below=10mm of dc1, minimum width=32mm] (opt1) {Provisional\\optimum};
+
+% ============================================================
+% ETAPA 2: SWEEPS 2D
+% ============================================================
+% Se alinea horizontalmente a la derecha de p1 con un margen de 40mm
+\node[box, fill=cStage2, draw=cBorder2, right=20mm of p1] (pff)  {$P \times FF$};
+\node[box, fill=cStage2, draw=cBorder2, below=of pff]            (pdc)  {$P \times D_c$};
+\node[box, fill=cStage2, draw=cBorder2, below=of pdc]            (edzqd){$ED \times z_{QD}$};
+
+\draw[draw=cBorder2, line width=1.1pt, rounded corners=3pt]
+    ($(pff.north west)+(-3mm,3mm)$) rectangle ($(edzqd.south east)+(3mm,-3mm)$);
+\node[stagelabel, cBorder2] at ($(pff.north)+(0,9mm)$) {Stage 2\\Paired sweeps};
+
+% ============================================================
+% RESULTADO INTERMEDIO 2 (Debajo de Etapa 2, alineado con opt1)
+% ============================================================
+\node[box, fill=gray!8, draw=gray!60, minimum width=32mm] (opt2) at (pff |- opt1) {Refined\\optimum};
+
+% ============================================================
+% ETAPA 3: DBR
+% ============================================================
+\node[box, fill=cStage3, draw=cBorder3, right=20mm of pff] (dbrhsub) {$H_{sub}$};
+\node[box, fill=cStage3, draw=cBorder3, below=of dbrhsub]      (dbrlayers)       {$H_{AlSb},\ H_{GaSb}$};
+\node[box, fill=cStage3, draw=cBorder3, below=of dbrlayers] (dbrn) {$N$};
+
+\draw[draw=cBorder3, line width=1.1pt, rounded corners=3pt]($(dbrhsub.north west)+(-3mm,3mm)$) rectangle ($(dbrn.south east)+(3mm,-3mm)$);
+\node[stagelabel, cBorder3] at ($(dbrhsub.north)+(0,9mm)$) {Stage 3\\DBR optimization};
+
+% ============================================================
+% RESULTADO FINAL (Debajo de Etapa 3, alineado con opt1)
+% ============================================================
+\node[box, fill=cStage3, draw=cBorder3, line width=1.1pt,
+      minimum width=32mm, font=\sffamily\bfseries\small]
+      (final) at (dbrlayers |- opt1) {Final\\configuration};
+
+% ============================================================
+% FLECHAS PRINCIPALES
+% ============================================================
+% Calculamos los puntos medios de los marcos de las etapas para recibir las flechas
+\coordinate (stage2midW) at ($(pff.west)!0.5!(edzqd.west) + (-3mm,0)$);
+\coordinate (stage3midW) at ($(dbrlayers.west)!0.5!(dbrn.west) + (-3mm,0)$);
+
+% Flechas en cascada con curvas suaves
+\draw[arr] ($(dc1.south)+(0,-3mm)$) to[out=-90, in=90, looseness=0.4] (opt1.north);   
+\draw[arr] (opt1.east)              to[out=0, in=180, looseness=0.4]  (stage2midW);   
+\draw[arr] ($(edzqd.south)+(0,-3mm)$) to[out=-90, in=90, looseness=0.4] (opt2.north); 
+\draw[arr] (opt2.east)              to[out=0, in=180, looseness=0.4]  (stage3midW);   
+\draw[arr] ($(dbrn.south)+(0,-3mm)$)  to[out=-90, in=90, looseness=0.4] (final.north);
+\end{tikzpicture}

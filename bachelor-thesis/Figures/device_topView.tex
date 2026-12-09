@@ -1,0 +1,274 @@
+%================== PARÁMETROS (en micras) ==================
+\def\Dc{0.52}      % diámetro disco central
+\def\ED{0.66}      % profundidad de grabado / altura del diente
+\def\FF{0.45}      % fill factor
+\def\PP{1.07}      % periodo
+\def\HAlSb{0.111}  % espesor capa AlSb (DBR)
+\def\HGaSb{0.10}   % espesor capa GaSb (DBR)
+\def\Hsub{0.99}    % espaciador AlGaSb superior
+\def\Zqd{0.38}     % altura del QD desde la base de la membrana
+\def\Wextra{2.0}   % anillo exterior ancho
+\def\Npairs{4}     % nº de pares del DBR
+
+% factores de escala (x e y independientes: figura esquemática)
+\def\xs{0.85}      % cm por micra (horizontal)
+\def\ys{1.55}      % cm por micra (vertical, exagerada)
+
+%================== ESTILOS ==================
+\definecolor{algasb}{RGB}{74,111,165}   % AlGaSb
+\definecolor{gasbc}{RGB}{47,79,79}      % GaSb
+\definecolor{alsbc}{RGB}{171,214,210}   % AlSb
+\definecolor{qdc}{RGB}{200,72,52}       % QD
+\tikzset{
+  matl/.style={draw=black!75,line width=0.12mm},
+  dim/.style={<->,>={Latex[length=1.4mm,width=1.1mm]},line width=0.12mm,black!85},
+  ext/.style={line width=0.08mm,black!55},
+  lead/.style={line width=0.1mm,black!70},
+  lbl/.style={font=\footnotesize},
+  slbl/.style={font=\scriptsize},
+}
+
+%==================== BULLSEYE: VISTA SUPERIOR ====================
+
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,line join=round]
+
+%-------------------- PRECÁLCULOS --------------------
+\pgfmathsetmacro{\Dhalf}{\Dc/2}
+\pgfmathsetmacro{\PxFF}{\FF*\PP}
+\pgfmathsetmacro{\Wair}{(1-\FF)*\PP}
+
+% Radios de los anillos estrechos
+\pgfmathsetmacro{\rAin}{\Dhalf+\Wair}
+\pgfmathsetmacro{\rAout}{\rAin+\PxFF}
+
+\pgfmathsetmacro{\rBin}{\Dhalf+\Wair+\PP}
+\pgfmathsetmacro{\rBout}{\rBin+\PxFF}
+
+\pgfmathsetmacro{\rCin}{\Dhalf+\Wair+2*\PP}
+\pgfmathsetmacro{\rCout}{\rCin+\PxFF}
+
+% Anillo exterior ancho
+\pgfmathsetmacro{\rExtraIn}{\rCout+\Wair}
+\pgfmathsetmacro{\rExtraOut}{\rExtraIn+\Wextra}
+
+
+%==================== ANILLO EXTERIOR ====================
+
+\fill[algasb,even odd rule]
+    (0,0) circle[radius=\rExtraOut]
+    (0,0) circle[radius=\rExtraIn];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rExtraOut];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rExtraIn];
+
+
+%==================== ANILLOS DEL BULLSEYE ====================
+
+% --- Anillo 3 ---
+\fill[algasb,even odd rule]
+    (0,0) circle[radius=\rCout]
+    (0,0) circle[radius=\rCin];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rCout];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rCin];
+
+
+% --- Anillo 2 ---
+\fill[algasb,even odd rule]
+    (0,0) circle[radius=\rBout]
+    (0,0) circle[radius=\rBin];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rBout];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rBin];
+
+
+% --- Anillo 1 ---
+\fill[algasb,even odd rule]
+    (0,0) circle[radius=\rAout]
+    (0,0) circle[radius=\rAin];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rAout];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\rAin];
+
+
+%==================== DISCO CENTRAL ====================
+
+\fill[algasb]
+    (0,0) circle[radius=\Dhalf];
+
+\draw[black!75,line width=0.12mm]
+    (0,0) circle[radius=\Dhalf];
+
+
+%==================== QUANTUM DOT ====================
+
+% En vista superior se representa en el centro
+\fill[qdc]
+    (0,0) circle[radius=0.085];
+
+\draw[black!75,line width=0.10mm]
+    (0,0) circle[radius=0.085];
+
+
+%==================== EJES DE SIMETRÍA ====================
+
+\draw[dash dot,line width=0.1mm,black!45]
+    (-\rExtraOut-0.30,0) -- (\rExtraOut+0.30,0);
+
+\draw[dash dot,line width=0.1mm,black!45]
+    (0,-\rExtraOut-0.30) -- (0,\rExtraOut+0.30);
+
+
+%==================== ETIQUETA QD ====================
+
+\draw[lead]
+    (0.02,0.02)
+    --
+    (0.2, 1.75)
+    --
+    (0.1+0.4, 1.75);
+
+\node[lbl,right]
+    at (0.1+0.25+0.25,1.75)
+    {GaSb QD};
+
+
+%==================== COTA Dc ====================
+
+% diámetro del disco central
+\draw[ext]
+    (-\Dhalf,0)
+    --
+    (-\Dhalf,-\Dhalf-0.2);
+
+\draw[ext]
+    (\Dhalf,0)
+    --
+    (\Dhalf,-\Dhalf-0.2);
+
+\draw[dim]
+    (-\Dhalf,-\Dhalf-0.10)
+    --
+    (\Dhalf,-\Dhalf-0.1)
+    node[midway,below,slbl]
+    {$D_\mathrm{c}$};
+
+
+%==================== COTAS RADIALES ====================
+
+% Las cotas se sitúan en la parte derecha
+
+\pgfmathsetmacro{\dimangle}{-45}
+
+% P·FF del primer anillo
+\draw[dim]
+    ({\rAin*cos(\dimangle)},
+     {\rAin*sin(\dimangle)})
+    --
+    ({\rAout*cos(\dimangle)},
+     {\rAout*sin(\dimangle)})
+    node[midway,below right,slbl]
+    {\scalebox{0.85}{$P\!\cdot\!\mathrm{FF}$}};
+
+
+% W_air entre anillo 1 y 2
+\pgfmathsetmacro{\dimangle}{-75}
+\draw[dim]
+    ({\rAout*cos(\dimangle)},
+     {\rAout*sin(\dimangle)})
+    --
+    ({\rBin*cos(\dimangle)},
+     {\rBin*sin(\dimangle)})
+    node[midway,right, xshift=-0.55mm, yshift=0.3mm,slbl]
+    {\scalebox{0.9}{$W_\mathrm{air}$}};
+
+
+% Periodo P
+\pgfmathsetmacro{\dimangleP}{-20}
+
+\draw[dim]
+    ({\rAin*cos(\dimangleP)},
+     {\rAin*sin(\dimangleP)})
+    --
+    ({\rBin*cos(\dimangleP)},
+     {\rBin*sin(\dimangleP)})
+    node[midway,above right, yshift=-0.65mm, xshift=-0.4mm,slbl]
+    {$P$};
+
+
+%==================== Wextra ====================
+
+\pgfmathsetmacro{\dimangleExtra}{20}
+
+\draw[dim]
+    ({\rExtraIn*cos(\dimangleExtra)},
+     {\rExtraIn*sin(\dimangleExtra)})
+    --
+    ({\rExtraOut*cos(\dimangleExtra)},
+     {\rExtraOut*sin(\dimangleExtra)})
+    node[midway,above, yshift=0.5mm,slbl]
+    {$W_\mathrm{extra}$};
+
+%==================== LEYENDA ====================
+
+% Corrección para que las cajas tengan el mismo tamaño físico
+% que en la figura lateral
+\pgfmathsetmacro{\shTop}{0.11*\ys/\xs}
+\pgfmathsetmacro{\dyTop}{0.20*\ys/\xs}
+
+% Leyenda situada a la derecha del bullseye
+\begin{scope}[shift={({\rExtraOut-1.75},{6})}]
+
+    \def\sw{0.30}
+
+    % AlGaSb
+    \fill[algasb,matl]
+        (0,0)
+        rectangle
+        (\sw,\shTop);
+
+    \node[slbl,right]
+        at (\sw+0.06,\shTop/2)
+        {AlGaSb};
+
+    % QD
+    \fill[qdc,matl]
+        (0,-\dyTop)
+        rectangle
+        (\sw,{-\dyTop+\shTop});
+
+    \node[slbl,right]
+        at (\sw+0.06,{-\dyTop+\shTop/2})
+        {QD};
+
+    % Air
+    \fill[white,matl]
+        (0,{-2*\dyTop})
+        rectangle
+        (\sw,{-2*\dyTop+\shTop});
+
+    \node[slbl,right]
+        at (\sw+0.06,{-2*\dyTop+\shTop/2})
+        {Air};
+
+\end{scope}
+
+%==================== CENTRADO REAL RESPECTO AL EJE x=0 ====================
+\pgfresetboundingbox
+%\draw (-8.5,-6.5) rectangle (8.5,6.75)
+\path[use as bounding box] (-8.5,-6.5) rectangle (8.5,6.75);
+
+
+\end{tikzpicture}

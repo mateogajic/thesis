@@ -1,0 +1,89 @@
+\phantomsection\label{RE3.1:1}
+
+This thesis addressed the numerical design and optimization of a bullseye resonator combined with a \gls{dbr} for enhanced single-photon extraction from \ce{GaSb}/\ce{AlGaSb} \glspl{qd} emitting in the telecommunications C-band. The work combined electromagnetic numerical simulations using the \gls{fdtd} method, semiconductor band-structure considerations and the definition of a fabrication route based on \gls{lde} nanohole filling. The \gls{ee} at $\mathrm{NA}=0.4$ and $\lambda=\SI{1550}{\nano\meter}$ was adopted as the principal figure of merit throughout the optimization.
+
+With respect to the objectives established in \cref{ch:objectives}, the following outcomes were achieved:
+
+\begin{itemize}
+    \item \textbf{Objective 1 --- Bullseye geometry optimization.}
+    The period, \gls{ff}, etching depth, central-disk diameter and vertical position of the \gls{qd} were systematically explored. Combining single-parameter and double-parameter sweeps produced a refined bullseye geometry with an \gls{ee} of \SI{34.47}{\percent} at the design \gls{na}.
+
+    \item \textbf{Objective 2 --- \gls{dbr} material selection and design.}
+    Within the \ce{GaSb}/\ce{Al_xGa_{1-x}Sb} family, \ce{AlSb}
+    (\(x=1\)) was selected as the low-index layer because it provides the
+    largest refractive-index contrast with \ce{GaSb} while remaining
+    compatible with the proposed epitaxial route. With the material pair
+    fixed, the spacer height, layer thicknesses and number of pairs were
+    optimized. The selected reflector contains six \ce{AlSb}/\ce{GaSb}
+    pairs with \(H_{\ce{AlSb}}=\SI{0.131}{\micro\meter}\),
+    \(H_{\ce{GaSb}}=\SI{0.099}{\micro\meter}\) and
+    \(H_{\mathrm{sub}}=\SI{0.57}{\micro\meter}\).
+    
+    \item \textbf{Objective 3 --- Assessment of the \gls{dbr} contribution.}
+    Introducing the optimized reflector increased the \gls{ee} from \SI{34.47}{\percent} to \SI{51.04}{\percent} at $\lambda=\SI{1550}{\nano\meter}$ and $\mathrm{NA}=0.4$. This corresponds to an absolute improvement of 16.57 percentage points and a relative increase of approximately \SI{48.1}{\percent} with respect to the bullseye-only configuration.
+
+    \item \textbf{Objective 4 --- Fabrication route.}
+    A feasible process route was defined, covering epitaxial growth of the vertical stack, deterministic localization of the emitter, top-down patterning of the bullseye and the principal structural and optical characterization techniques. Its experimental implementation remains outside the scope of this thesis.
+\end{itemize}
+
+Beyond the objective-by-objective assessment, the results lead to several broader conclusions. First, the optimization demonstrates that the geometrical parameters of a bullseye cannot generally be treated as independent. The configuration assembled from single-parameter sweeps reached an \gls{ee} of \SI{26.16}{\percent}, whereas the inclusion of the coupled maps $P\times\mathrm{FF}$, $P\times D_c$ and $ED\times z_{\mathrm{QD}}$ increased it to \SI{34.47}{\percent}. Single-parameter scans are therefore useful for identifying an initial region of interest, but are insufficient as a final optimization strategy when multiple parameters affect the same phase-matching and modal-confinement mechanisms.
+
+The refined bullseye geometry has a period $P=\SI{1.07}{\micro\meter}$, a \gls{ff} of $0.45$, an etching depth $ED=\SI{0.66}{\micro\meter}$ and a central-disk diameter $D_c=\SI{0.52}{\micro\meter}$, with the \gls{qd} located at $z_{\mathrm{QD}}=\SI{0.38}{\micro\meter}$. After adding the optimized \gls{dbr}, the final structure reaches an \gls{ee} of \SI{51.04}{\percent} at the target wavelength. Its spectral response exhibits a higher value of approximately \SI{56.25}{\percent} near \SI{1570}{\nano\meter}, indicating a small displacement of the spectral maximum from the nominal design wavelength while retaining a high efficiency across the relevant telecommunications range.
+
+The performance of the \gls{dbr} depends on the complete stack design. The spacer and layer thicknesses determine the phase with which the downward-emitted field returns to the emitter, while the number of pairs controls the balance between increasing reflection and the practical complexity of the epitaxial stack. Selecting six pairs provides an \gls{ee} close to the maximum of the simulated response without requiring the largest stack considered in the sweep.
+
+From a materials perspective, this work constitutes a systematic numerical design study of a bullseye--\gls{dbr} architecture for the \ce{GaSb}/\ce{AlGaSb} platform in the C-band. Unlike more extensively studied \ce{InAs}/\ce{GaAs} systems, the antimonide platform provides direct access to the target spectral range without relying on the same degree of strain engineering. The fabrication route developed in \cref{ch:fabrication} further indicates how the optimized geometry could be translated into a device based on \gls{lde} \glspl{qd}, although fabrication and experimental validation have not been carried out as part of this work.
+
+Therefore, The reported efficiencies correspond to idealized simulation results and may differ from those obtained experimentally. In this model, the emitter is represented as a classical dipole, while the structure is assumed to have the exact dimensions specified in the design and fixed material parameters. They do not include the intrinsic quantum efficiency of the emitter, spectral diffusion, exciton fine structure, phonon interactions or fabrication-induced deviations such as lateral misalignment, sidewall inclination and surface roughness. Even with these limitations, we can identify the \ce{GaSb}/\ce{AlGaSb} bullseye--\gls{dbr} architecture as a promising candidate for enhanced single-photon extraction in the telecommunications C-band and provide a concrete starting geometry for further numerical and experimental investigation.
+
+\section{Future work}
+\label{sec:future-work}
+
+The limitations identified in \cref{sec:disc-limitations} define several directions for extending and experimentally validating the present work.
+
+\subsection*{Numerical validation and optimization}
+
+\begin{itemize}
+    \item \textbf{Higher-resolution mesh refinement.} The optimized geometry could be further refined using progressively finer meshes than the \SI{25}{\nano\meter} resolution employed in this work. A finer discretization would represent the material interfaces and small geometrical variations more accurately, allowing a narrower optimization around the current optimum and potentially identifying a configuration with improved \gls{ee}.
+
+    \item \textbf{Automated multivariable optimization.}
+    Gradient-based, evolutionary or other global optimization algorithms could be used to explore more than two parameters simultaneously. This would reduce the dependence on the sequential sweep order and test whether configurations with a higher \gls{ee} exist outside the pairwise parameter maps considered here.
+\end{itemize}
+
+\subsection*{Robustness against fabrication deviations}
+
+\begin{itemize}
+    \item \textbf{Lateral alignment sensitivity.}
+    The \gls{ee} should be evaluated as a function of the displacement of the \gls{qd} from the center of the bullseye. This would establish the positioning tolerance required from the deterministic alignment process.
+
+    \item \textbf{Geometrical tolerance analysis.}
+    Variations in period, \gls{ff}, etching depth, central-disk diameter and \gls{dbr} layer thicknesses should be propagated through the electromagnetic model to identify the parameters requiring the strictest fabrication control.
+
+    \item \textbf{Sidewall inclination and roughness.}
+    Simulations incorporating representative non-vertical sidewalls and surface roughness would provide a more realistic estimate of the difference between the nominal and fabricated structures.
+\end{itemize}
+
+\subsection*{Fabrication and experimental characterization}
+
+\begin{itemize}
+    \item \textbf{Device fabrication and structural characterization.}
+    The optimized bullseye--\gls{dbr} structure should be fabricated following the route proposed in \cref{ch:fabrication}. The resulting period, feature widths, etching depth and sidewall profile could be characterized using \gls{sem}, \gls{afm} and cross-sectional \gls{sem}/\gls{fib} measurements.
+
+    \item \textbf{Optical comparison with and without the bullseye.}
+    Cryogenic \gls{cl} measurements performed before and after patterning, or on equivalent patterned and reference regions, could provide a relative experimental assessment of the enhancement in collected emission.
+
+    \item \textbf{Single-photon purity.}
+    The second-order correlation function should be measured using the \gls{hbt} configuration introduced in \cref{sec:g2-hbt}. Demonstrating $g^{(2)}(0)<0.5$ would verify that the selected spectral line is predominantly associated with single-photon emission.
+
+    \item \textbf{Photon indistinguishability.}
+    The indistinguishability of photons emitted in consecutive excitation cycles could be assessed through the \gls{hom} experiment described in \cref{sec:hom-interference}. This measurement would complement the simulated extraction performance with an experimental evaluation of photon coherence.
+\end{itemize}
+
+%\bigskip
+\noindent
+Returning to the motivation established in \cref{ch:introduction}, the significance of a single-photon source lies less in the isolated device than in the functions it enables. Quantum communication and cryptography require the reliable generation, manipulation and transmission of individual quanta of light. A bright and indistinguishable single-photon emitter operating natively in the telecommunications C-band would provide a direct interface between these protocols and the existing fiber-optic infrastructure. By numerically optimizing the extraction of photons from a \ce{GaSb}/\ce{AlGaSb} bullseye--\gls{dbr} structure at \SI{1550}{\nano\meter}, this thesis contributes to achieving that objective: a concrete design and fabrication proposal whose performance can now be tested through further numerical validation and experimental realization.
+
+\phantomsection\label{RE3.2:fin}
+
+\setlength{\epigraphwidth}{0.8\textwidth}
+\epigraph{\enquote{I would not call that \emph{one} but rather \emph{the} characteristic trait of quantum mechanics, the one that enforces its entire departure from classical lines of thought.}}{\textit{Erwin Schrödinger} \cite{schrodingerDiscussionProbability1935}}

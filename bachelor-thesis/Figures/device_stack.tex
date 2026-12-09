@@ -1,0 +1,175 @@
+%================== PARÁMETROS (en micras) ==================
+\def\Dc{0.52}      % diámetro disco central
+\def\ED{0.66}      % profundidad de grabado / altura del diente
+\def\FF{0.45}      % fill factor
+\def\PP{1.07}      % periodo
+\def\HAlSb{0.111}  % espesor capa AlSb (DBR)
+\def\HGaSb{0.10}   % espesor capa GaSb (DBR)
+\def\Hsub{0.99}    % espaciador AlGaSb superior
+\def\Zqd{0.38}     % altura del QD desde la base de la membrana
+\def\Wextra{2.0}   % anillo exterior ancho
+\def\Npairs{4}     % nº de pares del DBR
+
+% factores de escala (x e y independientes: figura esquemática)
+\def\xs{0.85}      % cm por micra (horizontal)
+\def\ys{1.55}      % cm por micra (vertical, exagerada)
+
+%================== ESTILOS ==================
+\definecolor{algasb}{RGB}{74,111,165}   % AlGaSb
+\definecolor{gasbc}{RGB}{47,79,79}      % GaSb
+\definecolor{alsbc}{RGB}{171,214,210}   % AlSb
+\definecolor{qdc}{RGB}{200,72,52}       % QD
+\tikzset{
+  matl/.style={draw=black!75,line width=0.12mm},
+  dim/.style={<->,>={Latex[length=1.4mm,width=1.1mm]},line width=0.12mm,black!85},
+  ext/.style={line width=0.08mm,black!55},
+  lead/.style={line width=0.1mm,black!70},
+  lbl/.style={font=\footnotesize},
+  slbl/.style={font=\scriptsize},
+}
+\begin{tikzpicture}[x=\xs cm,y=\ys cm,line join=round]
+%---- precálculos ----
+\pgfmathsetmacro{\Dhalf}{\Dc/2}
+\pgfmathsetmacro{\PxFF}{\FF*\PP}
+\pgfmathsetmacro{\Wair}{(1-\FF)*\PP}
+\pgfmathsetmacro{\DBRpair}{\HAlSb+\HGaSb}
+\pgfmathsetmacro{\DBRtot}{\Npairs*\DBRpair}
+\pgfmathsetmacro{\DBRtop}{-\Hsub}
+\pgfmathsetmacro{\DBRbot}{-\Hsub-\DBRtot}
+\pgfmathsetmacro{\SubShown}{0.70}
+\pgfmathsetmacro{\SubBot}{\DBRbot-\SubShown}
+\pgfmathtruncatemacro{\Npm}{\Npairs-1}
+% bordes laterales del apilamiento
+\pgfmathsetmacro{\rtwoout}{\Dhalf+\Wair+2*\PP+\PxFF}
+\pgfmathsetmacro{\dxin}{\rtwoout+\Wair}      % borde interior del anillo Wextra
+\pgfmathsetmacro{\dxout}{\dxin+\Wextra}        % borde exterior (= mitad ancho total)
+
+%==================== SUBSTRATO (GaSb) con marca de rotura ====================
+
+%==================== SUBSTRATO (GaSb) con marca de rotura ====================
+\filldraw[gasbc,matl] 
+    (-\dxout,\DBRbot) -- 
+    (\dxout,\DBRbot) -- 
+    (\dxout,\SubBot)
+    decorate[
+        decoration={
+            zigzag,
+            amplitude=2.2pt,
+            segment length=7pt
+        }
+    ]{ -- (-\dxout,\SubBot)} -- cycle;
+
+\node[lbl,white] at (-3.0,{(\DBRbot+\SubBot)/2}) {GaSb substrate};
+%==================== DBR (N pares AlSb/GaSb) ====================
+\foreach \i in {0,...,\Npm}{
+  \pgfmathsetmacro{\yt}{-\Hsub-\i*\DBRpair}
+  \pgfmathsetmacro{\ym}{\yt-\HAlSb}
+  \pgfmathsetmacro{\yb}{\yt-\HAlSb-\HGaSb}
+  \fill[alsbc,matl] (-\dxout,\ym) rectangle (\dxout,\yt);  % AlSb
+  \fill[gasbc,matl] (-\dxout,\yb) rectangle (\dxout,\ym);  % GaSb
+}
+
+%==================== ESPACIADOR AlGaSb (Hsub superior) ====================
+\fill[algasb,matl] (-\dxout,-\Hsub) rectangle (\dxout,0);
+\node[lbl,white] at (-3.0,{-\Hsub/2}) {AlGaSb spacer};
+
+%==================== MEMBRANA / GRATING (AlGaSb) ====================
+% disco central
+\fill[algasb,matl] (-\Dhalf,0) rectangle (\Dhalf,\ED);
+% anillos (k = 0,1,2) a ambos lados
+\foreach \k in {0,1,2,3}{
+  \pgfmathsetmacro{\din}{\Dhalf+\Wair+\k*\PP}
+  \pgfmathsetmacro{\dout}{\din+\PxFF}
+  \fill[algasb,matl] (\din,0) rectangle (\dout,\ED);
+  \fill[algasb,matl] (-\dout,0) rectangle (-\din,\ED);
+}
+% anillo exterior ancho (Wextra)
+\fill[algasb,matl] (\dxin,0) rectangle (\dxout,\ED);
+\fill[algasb,matl] (-\dxout,0) rectangle (-\dxin,\ED);
+
+%==================== QD ====================
+\fill[qdc] (0,\Zqd) ellipse[x radius=0.085,y radius=0.038];
+\draw[lead] (-0.01,\Zqd) -- (-1.25,\Zqd+0.5) node[left,slbl]{GaSb QD};
+
+%==================== EJE DE SIMETRÍA ====================
+\draw[dash dot,line width=0.1mm,black!55] (0,\SubBot-0.25) -- (0,\ED+0.86);
+\node[slbl,gray] at (1.3,\SubBot-0.20) {axis of symmetry};
+
+%==================== EMISIÓN / NA ====================
+\draw[-{Latex[length=2mm]},line width=0.3mm,qdc] (0,\ED+0.52) -- (0,\ED+0.90);
+\draw[dotted,line width=0.12mm,black!60] (0,\ED+0.42) -- (-0.55,\ED+0.90);
+\draw[dotted,line width=0.12mm,black!60] (0,\ED+0.42) -- (0.55,\ED+0.90);
+\node[slbl] at (0,\ED+1.00) {to objective (NA)};
+\node[lbl,black!70] at (-3.6,\ED+0.60) {Air ($n=1$)};
+
+%==================== COTAS LATERALES (arriba) ====================
+% --- Dc (disco central) ---
+\draw[ext] (-\Dhalf,\ED) -- (-\Dhalf,\ED+0.30);
+\draw[ext] (\Dhalf,\ED) -- (\Dhalf,\ED+0.30);
+\draw[dim] (-\Dhalf,\ED+0.26) -- (\Dhalf,\ED+0.26) node[left, xshift=-0.4mm,above, yshift=-0.2mm,slbl]{$D_\mathrm{c}$};
+
+% --- referencias para P, PxFF, Wair (lado derecho, anillos k=0 y k=1) ---
+\pgfmathsetmacro{\rai}{\Dhalf+\Wair}            % ring0 in
+\pgfmathsetmacro{\rao}{\rai+\PxFF}              % ring0 out
+\pgfmathsetmacro{\rbi}{\Dhalf+\Wair+\PP}        % ring1 in
+% extensiones
+\draw[ext] (\rai,\ED) -- (\rai,\ED+0.62);
+\draw[ext] (\rao,\ED) -- (\rao,\ED+0.34);
+\draw[ext] (\rbi,\ED) -- (\rbi,\ED+0.62);
+% PxFF y Wair (nivel bajo)
+\draw[dim] (\rai,\ED+0.14) -- (\rao,\ED+0.14) node[midway,above,slbl]{\scalebox{0.7}{$P\!\cdot\!\mathrm{FF}$}};
+\draw[dim] (\rao,\ED+0.14) -- (\rbi,\ED+0.14) node[midway,above,slbl]{\scalebox{0.7}{$W_\mathrm{air}$}};
+% P (nivel alto, anidado)
+\draw[dim] (\rai,\ED+0.52) -- (\rbi,\ED+0.52) node[midway,above,slbl]{$P$};
+
+% --- Wextra ---
+\draw[ext] (\dxin,\ED) -- (\dxin,\ED+0.30);
+\draw[ext] (\dxout,\ED) -- (\dxout,\ED+0.30);
+\draw[dim] (\dxin,\ED+0.26) -- (\dxout,\ED+0.26) node[midway,above,slbl]{$W_\mathrm{extra}$};
+
+%==================== COTAS VERTICALES ====================
+% --- ED (altura de diente) sobre el anillo exterior izquierdo ---
+\draw[ext] (-\dxout,0) -- (-\dxout-0.45,0);
+\draw[ext] (-\dxout,\ED) -- (-\dxout-0.45,\ED);
+\draw[dim] (-\dxout-0.35,0) -- (-\dxout-0.35,\ED) node[midway,left,slbl]{$E_\mathrm{D}$};
+
+% --- Z_QD (altura del QD desde la base de la membrana) ---
+\draw[ext] (0,0) -- (0.23,0);
+\draw[dim] (0.18,0) -- (0.18,\Zqd) node[midway,right,xshift=-0.73mm,slbl]{$Z_\mathrm{QD}$};
+
+% --- Hsub (espaciador) ---
+\draw[ext] (\dxout,0) -- (\dxout+0.45,0);
+\draw[ext] (\dxout,-\Hsub) -- (\dxout+0.45,-\Hsub);
+\draw[dim] (\dxout+0.35,0) -- (\dxout+0.35,-\Hsub) node[midway,right,slbl]{$H_\mathrm{sub}$};
+
+% --- HAlSb / HGaSb (primer par del DBR) ---
+\pgfmathsetmacro{\ymid}{-\Hsub-\HAlSb}
+\pgfmathsetmacro{\ylow}{-\Hsub-\HAlSb-\HGaSb}
+\draw[ext] (\dxout,-\Hsub) -- (\dxout+0.95,-\Hsub);
+\draw[ext] (\dxout,\ymid) -- (\dxout+0.95,\ymid);
+\draw[ext] (\dxout,\ylow) -- (\dxout+0.95,\ylow);
+\draw[dim] (\dxout+0.85,-\Hsub) -- (\dxout+0.85,\ymid) node[midway,right,slbl, yshift=0.5mm]{$H_\mathrm{AlSb}$};
+\draw[dim] (\dxout+0.85,\ymid) -- (\dxout+0.85,\ylow) node[midway,right,slbl, yshift=-0.5mm]{$H_\mathrm{GaSb}$};
+
+% --- llave N pares ---
+\draw[decorate,decoration={brace,amplitude=4pt},line width=0.12mm]
+   (\dxout+2,-\Hsub) -- (\dxout+2,\DBRbot)
+   node[midway,right=4pt,slbl,align=left]{$N$ pairs\\(AlSb/GaSb)};
+
+%==================== LEYENDA ====================
+\begin{scope}[shift={(\dxin+0.75,\ED+0.75
+)}]
+  \def\sw{0.30}\def\sh{0.11}
+  \foreach \c/\t [count=\j from 0] in {algasb/AlGaSb, gasbc/GaSb, alsbc/AlSb, qdc/QD}{
+    \pgfmathsetmacro{\yy}{0.70-0.20*\j}
+    \fill[\c,matl] (0,\yy) rectangle (\sw,{\yy+\sh});
+    \node[slbl,right] at (\sw+0.06,{\yy+\sh/2}) {\t};
+  }
+\end{scope}
+
+%==================== CENTRADO REAL RESPECTO AL EJE x=0 ====================
+\pgfresetboundingbox
+%\draw (-8.5,-2.85) rectangle (8.5,2.0)
+\path[use as bounding box] (-8.5,-2.85) rectangle (8.5,2);
+
+\end{tikzpicture}

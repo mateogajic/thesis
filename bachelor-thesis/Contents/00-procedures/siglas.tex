@@ -1,0 +1,76 @@
+\newacronym{afm}{AFM}{atomic force microscope}
+\newacronym{cb}{CB}{conduction band}
+\newacronym{cd}{CD}{critical dimension}
+\newacronym{cbg}{CBG}{circular Bragg grating}
+\newacronym{cl}{CL}{cathodoluminescence}
+\newacronym{cw}{CW}{continuous wave}
+\newacronym{dbr}{DBR}{distributed Bragg reflector}
+\newacronym{ebl}{EBL}{electro beam lithography}
+\newacronym{ee}{EE}{extraction efficiency}
+\newacronym{fdfd}{FDFD}{finite-difference frequency-domain}
+\newacronym{fdtd}{FDTD}{finite-difference time-domain}
+\newacronym{fem}{FEM}{finite elements}
+\newacronym{ff}{FF}{filling factor}
+\newacronym{fib}{FIB}{focused ion beam}
+\newacronym{fm}{FM}{Frank-van der Merwe}
+\newacronym{fwm}{FWM}{four-wave mixing}
+\newacronym{hbt}{HBT}{Hanbury Brown and Twiss}
+\newacronym{hh}{HH}{Heavy Hole}
+\newacronym{hom}{HOM}{Hong–Ou–Mandel}
+\newacronym{lde}{LDE}{local droplet etching}
+\newacronym{lh}{LH}{Light Hole}
+\newacronym{mbe}{MBE}{molecular beam epitaxy}
+\newacronym{na}{NA}{numerical aperture}
+\newacronym{ntc}{NTC}{Nanophotonics Technology Center}
+\newacronym{nv}{NV}{nitrogen-vacancy}
+\newacronym{pdc}{PDC}{parametric downconversion}
+\newacronym{pml}{PML}{Perfectly Matched Layer}
+\newacronym{ppln}{PPLN}{periodically poled lithium niobate}
+\newacronym{qd}{QD}{quantum dot}
+\newacronym{qkd}{QKD}{quantum key distribution}
+\newacronym{rcwa}{RCWA}{rigorous coupled-wave analysis}
+\newacronym{rheed}{RHEED}{Reflection High-Energy Electron Diffraction}
+\newacronym{sdg}{SDG}{Sustainable Development Goals}
+\newacronym{sem}{SEM}{scanning electron microscopy}
+\newacronym{sk}{SK}{Stranski-Krastanov}
+\newacronym{snr}{SNR}{signal-to-noise ratio}
+\newacronym{so}{SO}{Split-Off}
+\newacronym{spe}{SPE}{single-photon emitter}
+\newacronym{trl}{TRL}{technology readiness level}
+\newacronym{upv}{UPV}{Universidad Politécnica de Valencia}
+\newacronym{vb}{VB}{valence band}
+\newacronym{vw}{VW}{Volmer-Weber}
+\newacronym{wl}{WL}{wetting layer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHULETA DE COMANDOS PARA GLOSSARIES
+
+% USO GENERAL (Automático: 1ª vez texto completo, siguientes solo siglas)
+% \gls{id}      -> minúscula, singular 
+% \Gls{id}      -> Mayúscula inicial, singular (para inicio de frase)
+% \glspl{id}    -> minúscula, plural
+% \Glspl{id}    -> Mayúscula inicial, plural
+%
+% CONTROL MANUAL (Ideal para forzar formatos en el Abstract o Títulos)
+% \acrshort{id} -> Fuerza a imprimir SOLO las siglas (ej. FDTD)
+% \acrlong{id}  -> Fuerza a imprimir SOLO el texto completo sin siglas
+% \acrfull{id}  -> Fuerza a imprimir Texto completo + (siglas)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Le decimos que use el estilo de índice en múltiples columnas (por defecto son 2)
+
+\begingroup % Iniciamos un grupo para no afectar al resto del documento
+\setglossarystyle{mcolalttree}
+
+\glssetwidest{RHEEDX}
+
+
+\setlength{\parskip}{10pt} %Cambia este valor para separar/juntar las líneas
+\setlength{\labelsep}{10pt}
+
+
+\printglossary[title={\color{black}List of acronyms\thispagestyle{empty}}, toctitle=List of acronyms]
+\endgroup
+
+

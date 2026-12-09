@@ -1,0 +1,363 @@
+:%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IDIOMA
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[english]{babel}
+\usepackage[autostyle=true]{csquotes}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MATEMÁTICAS Y QUÍMICA
+% (orden crítico: amsmath/amssymb/amsfonts antes de unicode-math;
+%  mhchem antes de unicode-math para evitar warnings de redefinición)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}    % Fórmulas "serias"
+\usepackage{amssymb}
+\usepackage{amsfonts}   % Fuentes matemáticas adicionales
+\usepackage[version=4]{mhchem}     % Fórmulas químicas
+\usepackage{unicode-math}
+%\setmathfont{Latin Modern Math}  % requerido por unicode-math; evita el bug de \hbar
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FUENTES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fontspec}
+\setmainfont{Times New Roman} % Utilizar esta fuente (o buscar alternativa)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GRÁFICOS Y DIBUJO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{graphicx} % Required for inserting images
+\usepackage{subcaption}
+\usepackage{tikz} % Dibujos y posicionamiento gráfico avanzado
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,calc, patterns}
+\usepackage{tikz-3dplot}
+\usepackage{braket}
+\usepackage{svg}
+
+% CAPAS (TikZ)
+\pgfdeclarelayer{background}
+\pgfdeclarelayer{foreground}
+\pgfsetlayers{background,main,foreground}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MAQUETACIÓN DE PÁGINA: PDFs, apaisado, rotación
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pdflscape} % Permite páginas apaisadas
+\usepackage{lscape}    % Rota el contenido pero el PDF sigue en vertical
+\usepackage{pdfpages}  % Inclusión de .pdf en el documento
+\usepackage{rotating}  % rotar elementos
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tabularx}       % Tablas con columnas de ancho ajustable
+\usepackage{booktabs}       % Mejora mucho las tablas
+\usepackage{threeparttable} % Permite notas bajo las tablas
+\usepackage{colortbl}       % Permite colorear celdas y filas de tablas
+\usepackage{multirow}       % para las celdas combinadas
+\definecolor{Lightgray}{RGB}{235,235,235} % Define un gris claro
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% UNIDADES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{siunitx} % Unidades en el sistema internacional
+\sisetup{
+    per-mode       = symbol,
+    %range-phrase   = -,
+    range-units    = single,
+    % ── SEPARADORES ─────────────────────────────────
+    output-decimal-marker = {.},   % punto decimal (default en inglés)
+    % ── INCERTIDUMBRE ───────────────────────────────
+    separate-uncertainty  = true,  % → (3.4 ± 0.2) nm  en lugar de 3.4(2) nm
+    % ── ALINEACIÓN EN TABLAS ────────────────────────
+    table-format          = 2.3,   % reserva espacio para XX.XXX en columnas S
+    detect-all,             % hereda la fuente del contexto
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CONDICIONALES
+% (ifthen se mantiene: lo usan \cabecera, \fila y \pie del
+%  Resumen Ejecutivo más abajo — no migrar a etoolbox)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ifthen}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% UTILIDADES VARIAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{placeins}
+\usepackage{emptypage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CÓDIGO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{minted} % Introducción de código con sintaxis rica.
+\usemintedstyle{friendly}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% EPÍGRAFES / CITAS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.75\textwidth}   % ancho de la cita
+\renewcommand{\epigraphflush}{flushright}    % alineación: flushright, flushleft, center
+\renewcommand{\sourceflush}{flushright}      % alineación del autor
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BIBLIOGRAFÍA
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none,
+    giveninits=true
+]{biblatex}
+\AtEveryBibitem{%
+  \ifentrytype{online}
+    {}
+    {%
+      \clearfield{url}%
+      \clearfield{urlyear}%
+      \clearfield{urlmonth}%
+      \clearfield{urlday}%
+    }%
+}
+
+\addbibresource{Contents/bibTFG_completo.bib}
+\defbibheading{firstlevel}[]{%
+    \chapter*{#1}
+    \addcontentsline{toc}{chapter}{#1}} % define una forma personalizada de mostrar la bibliografía como capítulo sin numerar pero apareciendo en el índice
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COMANDOS PROPIOS DE MATERIALES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\gasbalgasb}[1]{$\text{GaSb/Al}_{#1}\text{Ga}_{1-{#1}}\text{Sb}$}
+\newcommand{\gasb}{$\text{GaSb}$}
+\newcommand{\algasb}[1]{$\text{Al}_{#1}\text{Ga}_{1-{#1}}\text{Sb}$}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ESTÉTICA GENERAL
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength{\parindent}{0pt} % Párrafos sin indentación
+\setlength{\parskip}{8pt}   % Añade espacio vertical entre párrafos
+\raggedbottom % Evita que LaTeX fuerce todas las páginas a tener exactamente la misma altura vertical de texto. Eso reduce algunos estiramientos raros.
+
+\usepackage{placeins} % Para el FloatBarrier
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% NUMERACIÓN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (hasta qué profundidad llega la numeración) -> con "4" se llega a "paragraph"
+\setcounter{tocdepth}{4}     % En el índice
+\setcounter{secnumdepth}{4}  % En las secciones
+
+\makeatletter
+\@addtoreset{chapter}{part} %Part reinicia la numeración de capítulos
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MÁRGENES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[
+  inner = 3cm,
+  outer = 2cm,
+  top = 2.5cm,
+  bottom = 2.5cm,
+  includeheadfoot
+]{geometry}
+
+% Después de \usepackage{geometry} en el preámbulo:
+\setlength{\marginparwidth}{3.5cm}
+\setlength{\marginparsep}{12pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TÍTULOS DE SECCIONES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\definecolor{azul}{RGB}{0,70,140} % Definir el color "azul"
+
+\titleformat{\chapter}
+  {\color{black}\normalfont\Huge\bfseries}
+  {\thechapter}
+  {1em}
+  {}
+
+\titleformat{\section}
+  {\color{black}\normalfont\Large\bfseries} % estilo
+  {\thesection}                            % etiqueta (número)
+  {1em}                                    % separación
+  {}                                       % código antes del título
+
+\titleformat{\subsection}
+  {\color{black}\normalfont\large\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{\subsubsection}
+  {\color{black}\normalfont\normalsize\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ÍNDICE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tocloft} % personalización del índice
+\cftpagenumbersoff{part} % quita el número de página de entradas tipo part en el índice
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CABECERAS Y PIES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+% Páginas pares: capítulo a la izquierda.
+% Páginas impares: sección a la derecha.
+\fancyhead[LE]{\footnotesize\leftmark}
+\fancyhead[RO]{\footnotesize\rightmark}
+
+% Número de página en el borde exterior.
+\fancyfoot[LE,RO]{\footnotesize\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Primera página de cada capítulo.
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[LE,RO]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% Part sin numeración de página
+\makeatletter
+\renewcommand\part{%
+  \if@openright
+    \cleardoublepage
+  \else
+    \clearpage
+  \fi
+  \thispagestyle{empty}%   % Original »plain« replaced by »emptyx
+  \if@twocolumn
+    \onecolumn
+    \@tempswatrue
+  \else
+    \@tempswafalse
+  \fi
+  \null\vfil
+  \secdef\@part\@spart}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CAPTIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[labelfont=bf]{caption} % Solo Figura XX
+% \usepackage[font=bf]{caption} % Solo Figura XX
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FINAL DEL PREÁMBULO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{microtype}  % Mejora el espaciado entre letras y palabras
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GLOSARIO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[nonumberlist,automake]{glossaries}
+\usepackage{glossary-mcols} % Esto para activar las columnas
+\makeglossaries
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HIPERVÍNCULOS Y REFERENCIAS CRUZADAS
+% (hyperref siempre antes de cleveref)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefname{part}{Part}{Parts}
+\Crefname{part}{Part}{Parts}
+
+% Chapter y Section: Siempre con mayúscula y sin abreviar
+\crefname{chapter}{Chapter}{Chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+
+% Equation y Figure: Abreviado a mitad de frase, completo al inicio
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+%\crefpairconjunction{--}
+
+
+%-------------------------------------------------
+%Creación de la tabla de RESUMEN EJECUTIVO
+
+\newenvironment{tablaRE}{
+\noindent\textbf{RESUMEN EJECUTIVO}
+  
+\noindent La memoria del \TFGTFM\ del \NOMBRETITULO\ debe desarrollar en el texto los siguientes conceptos, debidamente justificados y discutidos, centrados en el ámbito de la \NOMBREDISCIPLINA\ \\
+
+\begin{tikzpicture}\node[coordinate] at (0,0) (origen){};}{
+\end{tikzpicture}
+
+\begin{tikzpicture}[overlay,remember picture]
+\node[anchor=south west] at ($(current page.south west)+(16,1.5)$) {\parbox{10cm}{\footnotesize
+Escuela Técnica Superior de Ingeniería de Telecomunicación\\
+Universitat Politècnica de València\\
+Edificio 4D. Camino de Vera, s/n, 46022 Valencia\\
+Tel. +34 96 387 71 90, ext. 77190\\
+\textbf{www.etsit.upv.es}
+}};
+\node[anchor=south] at ($(current page.south west)+(30,1.25)$) {\includegraphics[width=8cm]{Logos/Logos RE/logoVLC.png}};
+\node[anchor=north west] at ($(current page.center)+(5,6)$) {\includegraphics[scale=0.5]{Logos/Logos RE/marca_UPV_principal_negro.pdf}};
+\node[anchor=north west] at ($(current page.center)+(15,6)$) {\includegraphics[scale=0.55,trim=10cm 10.7cm 10cm 8cm,clip]{Logos/Logos RE/2018_TELECOMVLC.pdf}};
+\end{tikzpicture}
+}
+
+
+\def\anchocolA{8cm}
+\def\anchocolB{8cm}
+\def\anchocolC{2cm}
+\def\anchocolD{2cm}
+\newcommand{\cabecera}[5]{%
+  \newlength{\ajuste}
+  \setlength{\ajuste}{3mm}
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolA,,minimum height=#1] at (origen.south) (colA) {\parbox{\anchocolA}{\ifthenelse{\equal{\unexpanded{#2}}{}}{\ }{\raggedright \bf#2}}};
+  \node[coordinate] (origen) at (colA.south west){};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolB,,minimum height=#1] at (colA.north east) (colB) {\parbox{\anchocolB}{\ifthenelse{\equal{\unexpanded{#3}}{}}{\ }{\raggedright \bf#3}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolC,,minimum height=#1] at (colB.north east) (colC) {\parbox{\anchocolC}{\ifthenelse{\equal{\unexpanded{#4}}{}}{\ }{\centering\bf#4}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolD,,minimum height=#1] at (colC.north east) (colD) {\parbox{\anchocolD}{\ifthenelse{\equal{\unexpanded{#5}}{}}{\ }{\centering \bf#5}}};
+  
+  \node[coordinate] at (colA.north west) (L1){};
+  \node[coordinate] at (colA.south west) (L2){};
+  \node[coordinate] at (colD.north east) (R1){};
+  \node[coordinate] at (colD.south east) (R2){};
+}%
+\newcommand{\fila}[5]{%
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolA,,minimum height=#1] at (origen.south) (colA) {\parbox{\anchocolA}{\ifthenelse{\equal{\unexpanded{#2}}{}}{\ }{\raggedright #2}}};
+  \node[coordinate] (origen) at (colA.south west){};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolB,,minimum height=#1] at (colA.north east) (colB) {\parbox{\anchocolB}{\ifthenelse{\equal{\unexpanded{#3}}{}}{\ }{\raggedright #3}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolC,,minimum height=#1] at (colB.north east) (colC) {\parbox{\anchocolC}{\ifthenelse{\equal{\unexpanded{#4}}{}}{\ }{\centering #4}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolD,,minimum height=#1] at (colC.north east) (colD) {\parbox{\anchocolD}{\ifthenelse{\equal{\unexpanded{#5}}{}}{\ }{\centering #5}}};
+}
+\newcommand{\pie}[5]{%
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolA,,minimum height=#1] at (origen.south) (colA) {\parbox{\anchocolA}{\ifthenelse{\equal{\unexpanded{#2}}{}}{\ }{\raggedright #2}}};
+  \node[coordinate] (origen) at (colA.south west){};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolB,,minimum height=#1] at (colA.north east) (colB) {\parbox{\anchocolB}{\ifthenelse{\equal{\unexpanded{#3}}{}}{\ }{\raggedright #3}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolC,,minimum height=#1] at (colB.north east) (colC) {\parbox{\anchocolC}{\ifthenelse{\equal{\unexpanded{#4}}{}}{\ }{\centering #4}}};
+  \node[draw=lightgray,anchor=north west,minimum width=\anchocolD,,minimum height=#1] at (colC.north east) (colD) {\parbox{\anchocolD}{\ifthenelse{\equal{\unexpanded{#5}}{}}{\ }{\centering #5}}};
+  \node[coordinate] at (colA.south west) (L3){};
+  \node[coordinate] at (colD.south east) (R3){};
+  \draw[black,thick] (L1) rectangle (R2);
+  \draw[black,thick] (L2)  rectangle (R3);
+}

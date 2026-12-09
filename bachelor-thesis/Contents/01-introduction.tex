@@ -1,0 +1,204 @@
+\phantomsection\label{RE1.1:inicio}
+
+\epigraph{\enquote{Nature isn't classical, dammit, and if you want to make a simulation of Nature, you'd better make it quantum mechanical.}}{\textit{Richard P. Feynman, 1981}}
+
+
+Throughout the twentieth century, the development of quantum mechanics revealed that physical systems at the microscopic scale obey principles radically different from those of classical physics: the superposition of states, the intrinsic indeterminacy of observables, and wave--particle duality---formalized, among others, by Bohr, Heisenberg, Schrödinger, and Dirac---have no analog in everyday experience. In 1981, Richard Feynman took these ideas as a starting point to argue, at the First Conference on the Physics of Computation, that a classical computer is fundamentally incapable of simulating quantum systems efficiently, since it operates under classical rules, and he proposed exploiting quantum mechanics itself to compute such problems, thereby sowing the seeds of quantum computing \cite{feynmanSimulatingPhysicsComputers1982}.
+
+\section{Context and motivation}
+
+In classical computing, the smallest unit of information is the bit, formalized by Claude Shannon in 1948 within the framework of information theory \cite{shannonMathematicalTheoryCommunication1948}. In quantum computing, its analog is the qubit, which---unlike the classical bit---can exist in a coherent superposition of the states $\ket{0}$ and $\ket{1}$:
+
+\begin{equation}
+    \ket{\psi}=\alpha\ket{0}+\beta\ket{1}
+\end{equation}
+
+with $|\alpha|^2 + |\beta|^2 = 1$. And every of these coherent superpositions can be represented as a point on the surface of a Bloch sphere (\cref{fig:bloch_sphere}).
+
+Moreover, two or more qubits can become entangled, so that the state of the system cannot be described as the product of the individual states \cite{nielsenQuantumComputationQuantum2010}. A fundamental consequence of entanglement is that measurements on qubits separated by large distances exhibit correlations that cannot be explained classically, which has direct implications for quantum communications.
+
+\begin{figure}[h]
+\centering
+
+\tdplotsetmaincoords{70}{120}
+
+% ── REUSABLE COMMAND ────────────────────────────────────
+% \blochsphere{theta}{phi}{state label}
+\newcommand{\blochsphere}[3]{%
+    \begin{tikzpicture}[tdplot_main_coords, scale=1.6]
+        % Sphere
+        \shade[ball color=blue!10!white, opacity=0.4]
+            (0,0,0) circle (1cm);
+        \draw[gray!60, thin] (0,0,0) circle (1);
+        \draw[gray!60, thin, tdplot_screen_coords]
+            (0,0,0) circle (1);
+
+        % Axes
+        \draw[thick, ->] (0,0,-1.3) -- (0,0,1.4)
+            node[above] {\(z\)};
+        \draw[thick, ->] (-1.3,0,0) -- (1.4,0,0)
+            node[left] {\(x\)};
+        \draw[thick, ->] (0,-1.3,0) -- (0,1.4,0)
+            node[right] {\(y\)};
+
+        % Poles
+        \node[above right] at (0,0,1.15) {\(\ket{0}\)};
+        \node[below right] at (0,0,-1.15) {\(\ket{1}\)};
+
+        % State vector
+        \tdplotsetcoord{Psi}{1}{#1}{#2}
+        \draw[red, very thick, ->]
+            (0,0,0) -- (Psi)
+            node[right] {\(#3\)};
+    \end{tikzpicture}%
+}
+
+% ── SUBFIGURE (a): |0> ──────────────────────────────────
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \blochsphere{0}{0}{0}
+    \caption{State $\ket{0}$.}
+    \label{fig:bloch_0}
+\end{subfigure}
+\hfill
+% ── SUBFIGURE (b): |1> ──────────────────────────────────
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \blochsphere{180}{0}{1}
+    \caption{State $\ket{1}$.}
+    \label{fig:bloch_1}
+\end{subfigure}
+\hfill
+% ── SUBFIGURE (c): superposition ─────────────────────────
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \blochsphere{35}{-15}{\psi}
+    \caption{Arbitrary state $\ket{\psi}$.}
+    \label{fig:bloch_psi}
+\end{subfigure}
+
+\caption{Bloch sphere representation of a qubit:
+(a) state $\ket{0}$ at the north pole,
+(b) state $\ket{1}$ at the south pole, and
+(c) an arbitrary superposition
+$\ket{\psi}=
+\cos\frac{\theta}{2}\ket{0}
++
+e^{i\varphi}\sin\frac{\theta}{2}\ket{1}$.}
+\label{fig:bloch_sphere}
+
+\end{figure}
+
+\subsection{Quantum communications}
+
+Quantum communications use photons as carriers of quantum information, since they interact weakly with their environment \cite{eisamanInvitedReviewArticle2011,scaraniSecurityPracticalQuantum2009}, which translates into long coherence times and low decoherence rates. From a practical standpoint, optical-fiber transmission reaches its attenuation minimum around $\lambda = \SI{1.55}{\micro\meter}$ (the telecommunications C-band), with propagation losses of only $\SI{0.2}{dB/km}$ \cite{decusatisHandbookFiberOptic2011}. This spectral window also coincides with the optical-communications infrastructure deployed worldwide, which makes the development of single-photon sources emitting directly in this band especially attractive, the central objective of the present work.
+
+Proposing this communication method raises concerns related to its security, which is where quantum cryptography enters the picture.
+
+\subsection{Quantum cryptography}
+Quantum cryptography exploits the principles of quantum mechanics to guarantee security in the transmission of information. Its most prominent protocol is \gls{qkd}, which allows two parties to establish a secret cryptographic key \cite{scaraniSecurityPracticalQuantum2009}. The BB84 protocol, proposed by Bennett and Brassard in 1984, is the most extensively studied: it encodes the key in the polarization of individual photons and exploits the Heisenberg uncertainty principle to make any interception attempt detectable \cite{bennettQuantumCryptographyPublic2014}. In this context, the availability of efficient, on-demand single-photon sources is a fundamental requirement, since \gls{qkd} protocols base their security precisely on the impossibility of cloning an unknown quantum state (the no-cloning theorem) \cite{woottersSingleQuantumCannot1982}.
+
+\subsection[Single-photon emitters: the key challenge]{\Glspl{spe}}
+
+An \gls{spe} is a source that emits a single photon per excitation pulse. Ideally, it emits this photon on demand, and the photon is indistinguishable from any other emitted photon \cite{eisamanInvitedReviewArticle2011}.
+
+
+Several examples of technologies used to implement \glspl{spe} are presented \cite{eisamanInvitedReviewArticle2011, aharonovichSolidstateSinglephotonEmitters2016}. \Glspl{spe} can be classified according to the physical mechanism governing photon emission. Two broad families exist: probabilistic sources, based on nonlinear-optical processes, and deterministic sources, based on discrete quantum emitters (\cref{fig:spe_tree}). \vspace{0.65cm}
+
+% ── TikZ figure ─────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+
+  \begin{tikzpicture}[
+      % Node styles
+      root/.style   = {rectangle, rounded corners=6pt, draw,
+                        fill=gray!15, text width=5.2cm,
+                        align=center, font=\small\bfseries,
+                        inner sep=6pt, minimum height=1.1cm},
+      branch/.style = {rectangle, rounded corners=6pt, draw,
+                        text width=4.0cm, align=center,
+                        font=\small\bfseries,
+                        inner sep=6pt, minimum height=1.1cm},
+      leaf/.style   = {rectangle, rounded corners=4pt, draw,
+                        text width=2.75cm, align=center,
+                        font=\footnotesize,
+                        inner sep=3pt, minimum height=1cm},
+      % Colors
+      probcolor/.style  = {fill=blue!12,  draw=blue!50!black},
+      detcolor/.style   = {fill=teal!15,  draw=teal!60!black},
+      leafprob/.style   = {fill=blue!7,   draw=blue!40!black},
+      leafdet/.style    = {fill=teal!7,   draw=teal!50!black},
+      % Arrows
+      edge from parent/.style = {draw, ->, >=stealth, thick},
+      level 1/.style = {sibling distance=6.8cm, level distance=2.2cm},
+      level 2/.style = {sibling distance=3.6cm, level distance=2.0cm},
+    ]
+
+    % ── Root node ──
+    \node[root] (spe) {Single-photon \\ sources (SPE)}
+      % ── Probabilistic branch ──
+      child { node[branch, probcolor] (prob) {Probabilistic \\ \textit{\footnotesize nonlinear optics}}
+        child { node[leaf, leafprob] (pdc)
+                {Parametric \\ downconversion \\ \footnotesize($\chi^{(2)}$)} }
+        child { node[leaf, leafprob] (fwm)
+                {Four-wave \\ mixing \\ \footnotesize($\chi^{(3)}$)} }
+      }
+      % ── Deterministic branch ──
+      child { node[branch, detcolor] (det) {Deterministic \\ \textit{\footnotesize quantum emitters}}
+        child { node[leaf, leafdet] (cc)
+                {Color \\ centers} }
+        child { node[leaf, leafdet] (qd)
+                {Quantum dots \\ \footnotesize(QDs)} }
+      };
+
+    % ── Extra nodes of the deterministic branch (third and fourth leaves) ──
+    % Added manually below the two children already created
+    \node[leaf, leafdet, below=0.45cm of cc] (mat2d)
+          {2D materials \\ \footnotesize(hBN, TMDs)};
+    \node[leaf, leafdet, below=0.45cm of qd]  (cnt)
+          {Carbon \\ nanotubes};
+
+    % Arrows to the extra nodes
+    \draw[->, >=stealth, thick] (det) -- (mat2d);
+    \draw[->, >=stealth, thick] (det) -- (cnt);
+
+  \end{tikzpicture}
+
+  \caption{Classification of the platforms for implementing \glspl{spe} according to their emission mechanism.}
+  \label{fig:spe_tree}
+\end{figure}
+
+\subsubsection{Probabilistic sources}
+
+In these sources, the generation of individual photons is a stochastic event: the probability of emitting exactly one photon pair per pulse is low. The two most common implementations are:
+
+\begin{itemize}
+  \item \textbf{\Acrfull{pdc}}: a pump photon is converted into a pair of correlated photons (signal and idler) as it propagates through a second-order nonlinear medium ($\chi^{(2)}$) \cite{burnhamObservationSimultaneity1970}, such as \acrfull{ppln}.
+
+  \item \textbf{\Acrfull{fwm}}: a third-order nonlinear process ($\chi^{(3)}$) in which two pump photons generate a signal--idler pair \cite{liAllFiberPhotonPair2004}. It is commonly implemented in optical fibers, silicon waveguides, or microresonators.
+\end{itemize}
+
+Both platforms are compatible with optical-communication systems and enable the generation of entangled photon pairs. However, the emission of multiple pairs within a single pulse introduces unwanted coincidences and increases the error rate.
+
+\subsubsection{Deterministic sources}
+
+Deterministic sources exploit the discrete nature of the energy levels in individual quantum emitters to produce, in principle, exactly one photon per excitation cycle. The main platforms are:
+
+\begin{itemize}
+  \item \textbf{Color centers}: point defects in a crystal lattice that act as two-level emitters. The \gls{nv} center in diamond is the most extensively studied, with stable emission at room temperature and exceptionally long spin-coherence times \cite{kurtsieferStableSolidState2000}.
+  \item \textbf{\Acrfull{qd}}: semiconductor nanocrystals whose discrete electronic structure enables narrow, tunable emission. \ce{InGaAs} \glspl{qd} in \ce{GaAs} photonic cavities reach simulated extraction efficiencies and single-photon purities above \SI{90}{\percent}\cite{wangOnDemandSemiconductorSource2019}.
+  \item \textbf{Two-dimensional materials}: van der Waals heterostructures such as hexagonal boron nitride (hBN) or transition-metal dichalcogenides (TMDs) host single-photon emitters localized at defects or edges, active even at room temperature \cite{srivastavaOpticallyActiveQuantum2015}.
+
+  \item \textbf{Carbon nanotubes}: single-walled semiconducting nanotubes in which chemically induced sp$^3$ defects generate localized emission states with high single-photon purity at room temperature \cite{maRoomTemperatureSinglePhoton2015}.
+\end{itemize}
+
+Among the above mentioned deterministic sources, semiconductor \glspl{qd} are promising single-photon emitters because they combine triggered emission with the potential for high photon indistinguishability and integration into photonic structures.
+
+\section{Proposed approach and scope}
+
+The central challenge addressed in this work is the efficient extraction of single photons emitted by semiconductor quantum dots into a usable optical mode. Due to the high refractive index of III--V semiconductors, a large fraction of the emitted photons undergo total internal reflection and are lost before reaching the collection optics, a fundamental limitation that photonic engineering must overcome.
+This work proposes a simulation-based design and optimization study of a photonic structure combining two complementary elements: a bullseye resonator, which reshapes the far-field emission pattern and enhances directionality toward the collection objective \cite{davancoCircularDielectricGrating2011}, and a \gls{dbr} placed below the quantum dot layer, which suppresses downward emission and reinforces upward extraction efficiency \cite{xiongEfficientGenerationSingle2023}.
+The chosen material platform is \ce{GaSb}/\ce{Al_{x}Ga_{1-x}Sb}, grown by the \gls{lde} nanohole-filling technique. This approach produces strain-free quantum dots with no wetting layer, offering advantages in terms of symmetry, coherence, indistinguishability, and positional determinism (explained in \cref{ch:fabrication}) compared to \gls{sk} growth \cite{hilska_nanohole_2021,chellu_highly_2021,michl_strainfree_2023a}. Critically, this system provides access to emission wavelengths in the C-band\footnote{\SI{1530}{\nano\meter} to \SI{1565}{\nano\meter}, typically centered at \SI{1550}{\nano\meter}; also known as the third transmission window in optical fiber.} \cite{chellu_highly_2021,leguayUnveilingElectronicStructure2024} of optical telecommunications without requiring frequency conversion, making it directly compatible with existing fiber-optic infrastructure.
+The scope of this work is primarily computational. Electromagnetic simulations are performed using the \gls{fdtd} method implemented in RSoft FullWAVE, with systematic sweeps over the geometric parameters of the bullseye structure and the \gls{dbr} design. The fabrication of the optimized structures is considered at the level of process-route definition and the choice of characterization methods, but full experimental validation lies beyond the scope of this thesis.
+
+\phantomsection\label{RE1.1:fin}

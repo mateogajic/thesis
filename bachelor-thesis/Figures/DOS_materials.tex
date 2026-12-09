@@ -1,0 +1,126 @@
+% ----------------------------- colors -----------------------------
+\definecolor{curve3d}{HTML}{1F6FB2} % blue  (bulk)
+\definecolor{curve2d}{HTML}{E8923A} % orange (well)
+\definecolor{curve1d}{HTML}{3A9A3A} % green  (wire)
+\definecolor{curve0d}{HTML}{9C1F5A} % maroon (dot)
+\definecolor{illBlue}{HTML}{D9DEEF}
+\definecolor{illBlueD}{HTML}{B4BEDC}
+\definecolor{illOrange}{HTML}{F0A95E}
+\definecolor{illGreen}{HTML}{56B056}
+\definecolor{illDot}{HTML}{C03A6A}
+\definecolor{darkGreen}{HTML}{006400}
+
+
+\def\panelpitch{5.3}
+
+% --------------------- reusable per-panel pieces ------------------
+\newcommand{\PanelFrame}[1]{%
+  \draw[-{Latex[length=3mm,width=2.4mm]},line width=1pt] (0,0) -- (0,6.6);
+  \draw[-{Latex[length=3mm,width=2.4mm]},line width=1pt] (0,0) -- (4.2,0);
+  \node[font=\large] at (2.0,7.15) {#1};
+  \node[rotate=90,font=\large] at (-0.52,3.3) {Density of States (DOS($E$))};
+  \node[font=\normalsize] at (2.0,-1.3) {Energy ($E$)};
+}
+\newcommand{\XTick}[2]{%
+  \draw[line width=0.8pt] (#1,0) -- (#1,-0.13);
+  \node[font=\footnotesize,anchor=north] at (#1,-0.16) {#2};
+}
+
+\begin{tikzpicture}[line join=round, x=0.75cm, y=0.75cm]
+
+% ================= Panel 1 : 3D bulk =================
+\begin{scope}
+  \PanelFrame{3D: Bulk Material}
+  % cube
+  \begin{scope}[shift={(1.05,4.55)}]
+    \def\s{1.05}\def\dx{0.5}\def\dy{0.42}
+    \fill[illBlue]          (0,0) rectangle (\s,\s);                                  % front
+    \fill[illBlueD]         (\s,0) -- (\s+\dx,\dy) -- (\s+\dx,\s+\dy) -- (\s,\s) -- cycle; % right
+    \fill[illBlue!55!white] (0,\s) -- (\dx,\s+\dy) -- (\s+\dx,\s+\dy) -- (\s,\s) -- cycle; % top
+    \draw[line width=0.9pt] (0,0) rectangle (\s,\s);
+    \draw[line width=0.9pt] (0,\s) -- (\dx,\s+\dy) -- (\s+\dx,\s+\dy) -- (\s,\s);
+    \draw[line width=0.9pt] (\s,0) -- (\s+\dx,\dy) -- (\s+\dx,\s+\dy);
+  \end{scope}
+  % formula
+  \node[font=\scriptsize] at (2.05,3.7) {$\displaystyle \mathrm{DOS}\propto\sqrt{E-E_c}$};
+  % DOS curve : y = 1.55 * sqrt(x - Ec)
+  \draw[curve3d,line width=1.3pt]
+     plot[domain=0.75:4.18,samples=130,smooth] (\x,{1.55*sqrt(\x-0.75)});
+  \XTick{0.75}{$E_c$}
+\end{scope}
+
+% ================= Panel 2 : 2D quantum well =================
+\begin{scope}[shift={(\panelpitch,0)}]
+  \PanelFrame{2D: Quantum Well}
+  % stacked plates
+  \foreach \yy/\col in {4.9/illBlue, 5.2/illOrange, 5.5/illBlue}{
+    \begin{scope}[shift={(0.72,\yy)}]
+      \def\w{1.40}\def\h{0.16}\def\dx{0.5}\def\dy{0.36}
+      \fill[\col]          (0,0) rectangle (\w,\h);
+      \fill[\col!72!black] (\w,0) -- (\w+\dx,\dy) -- (\w+\dx,\h+\dy) -- (\w,\h) -- cycle;
+      \fill[\col!85!white] (0,\h) -- (\dx,\h+\dy) -- (\w+\dx,\h+\dy) -- (\w,\h) -- cycle;
+      \draw[line width=0.7pt] (0,0) rectangle (\w,\h);
+      \draw[line width=0.7pt] (0,\h) -- (\dx,\h+\dy) -- (\w+\dx,\h+\dy) -- (\w,\h);
+      \draw[line width=0.7pt] (\w,0) -- (\w+\dx,\dy) -- (\w+\dx,\h+\dy);
+    \end{scope}
+  }
+  % formula
+  \node[font=\scriptsize] at (2.05,3.7) {$\displaystyle \mathrm{DOS}\propto\sum_{n}\theta(E-E_n)$};
+  % staircase
+  \draw[curve2d,line width=1.3pt]
+     (0,0) -- (1.0,0) -- (1.0,0.85) -- (2.0,0.85) -- (2.0,1.70)
+     -- (3.0,1.70) -- (3.0,2.55) -- (3.62,2.55);
+  \draw[curve2d,line width=1.3pt,dash pattern=on 5pt off 4pt] (3.62,2.55) -- (4.05,2.55);
+  \XTick{1.0}{$E_1$}\XTick{2.0}{$E_2$}\XTick{3.0}{$E_3$}
+  \node[font=\large,anchor=north] at (3.72,-0.16){$\cdots$};
+\end{scope}
+
+% ================= Panel 3 : 1D quantum wire =================
+\begin{scope}[shift={(2*\panelpitch,0)}]
+  \PanelFrame{1D: Quantum Wire}
+  % wires (outlined rods with a sheen highlight)
+  \foreach \ax/\ay/\bx/\by/\col in {%
+      0.55/5.6/2.15/6.2/illGreen,
+      0.70/5.35/2.30/5.95/darkGreen,
+      0.85/5.1/2.45/5.7/illGreen}{
+    \draw[black,line width=5.3pt,line cap=round]
+       (\ax,\ay) -- (\bx,\by);
+    \draw[\col,line width=4pt,line cap=round]
+       (\ax,\ay) -- (\bx,\by);
+    \draw[white,opacity=0.55,line width=1.1pt,line cap=round]
+       ({\ax+0.12},{\ay+0.04}) -- ({\bx-0.12},{\by-0.04});
+  }
+  % formula
+  \node[font=\scriptsize] at (2.16,3.7) {$\displaystyle \mathrm{DOS}\propto\sum_{n}(E-E_n)^{-1/2}$};
+  % three inverse-square-root subband peaks (one continuous path)
+  \draw[curve1d,line width=1.3pt]
+     (0,0) -- (1.0,0)
+     -- (1.0,2.85) plot[domain=1.0:2,samples=90] (\x,{0.30/sqrt(\x-1.0+0.0111)})
+     -- (2.0,0)
+     -- (2.0,2.85) plot[domain=2.0:3,samples=90] (\x,{0.30/sqrt(\x-2.0+0.0111)})
+     -- (3.0,0)
+     -- (3.0,2.85) plot[domain=3.0:3.95,samples=90] (\x,{0.30/sqrt(\x-3.0+0.0111)});
+  \XTick{1.0}{$E_1$}\XTick{2.0}{$E_2$}\XTick{3.0}{$E_3$}
+  \node[font=\large,anchor=north] at (3.78,-0.16){$\cdots$};
+\end{scope}
+
+% ================= Panel 4 : 0D quantum dot =================
+\begin{scope}[shift={(3*\panelpitch,0)}]
+  \PanelFrame{0D: Quantum Dot}
+  % dots
+  \foreach \px/\py in {0.95/5.45, 1.45/5.95, 1.95/5.6, 1.20/4.95, 1.72/4.92, 2.22/5.25}{
+    \shade[ball color=illDot] (\px,\py) circle (0.17);
+    \draw[black,line width=0.4pt] (\px,\py) circle (0.17);
+  }
+  % formula
+  \node[font=\scriptsize] at (2.05,3.7) {$\displaystyle \mathrm{DOS}\propto\sum_{n}\delta(E-E_n)$};
+  % delta spikes topped with open circles
+  \foreach \ex in {1.0,2.0,3.0}{
+    \draw[curve0d,line width=1.4pt] (\ex,0) -- (\ex,2.78);
+    \draw[curve0d,line width=1.3pt,fill=white] (\ex,2.88) circle (0.1);
+  }
+  \XTick{1.0}{$E_1$}\XTick{2.0}{$E_2$}\XTick{3.0}{$E_3$}
+  \node[font=\large,anchor=north] at (3.78,-0.16){$\cdots$};
+\end{scope}
+
+\end{tikzpicture}

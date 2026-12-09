@@ -1,0 +1,131 @@
+%----------------- INICIO RESUMEN EJECUTIVO-------------------------------------
+\def\TFGTFM{TFG} % TFG o TFM
+\def\NOMBRETITULO{GIFIS} % Grado en Ingeniería Física
+\def\NOMBREDISCIPLINA{IFIS} % Ingeniería Física
+
+\begin{landscape}
+\thispagestyle{empty}
+
+% INSTRUCCIONES:
+% Para completar la tabla hay que rellenar los dos campos 
+% finales de los comandos \fila o \pie que hay a continuación.
+% Para que los números de página estén siempre actualizados 
+% se recomienda colocar comandos \label en las páginas que 
+% se quiere citar y completar el último campo de \fila o \pie 
+% con una referencia (\ver ejemplo en la fila del concepto 1.1) 
+% a esas etiquetas.
+% En la fila correspondiente al concepto 1.1 hay un ejemplo. 
+% Habría que descomentar la línea con el texto "% S" y una 
+% de las dos líneas con comando \hyperlink. 
+\begin{tablaRE}
+\def\ind{\hspace*{3mm}}
+%Aumentar primer parámetro del comando fila correspondiente si las celdas de la tabla dejan de encajar bien
+\cabecera{1.25cm}{CONCEPT (ABET)}{CONCEPTO (traducción)}{¿Cumple?\\(S/N)}{¿Dónde?\\(páginas)}
+
+%------------------------------------------------
+% 1. IDENTIFICAR
+%------------------------------------------------
+
+\fila{0.6cm}
+{1. IDENTIFY:}
+{1. IDENTIFICAR:}
+{}{}
+
+\fila{0.6cm}
+{\ind 1.1. Problem statement and opportunity}
+{\ind1.1. Planteamiento del problema y oportunidad}
+{S}
+{\pageref{RE1.1:inicio}--\pageref{RE1.1:fin}}
+
+{%
+% S
+}
+{%
+% Opción 1) el desarrollo del concepto ocupa varias páginas consecutivas
+% Colocamos etiquetas en el inicio y el final del texto:
+% a) colocar  \label{RE1.1:inicio} justo antes del texto en el que se desarrolla el concepto 1.1
+% b) colocar  \label{RE1.1:fin} justo después del texto en el que se desarrolla el concepto 1.1
+% En la tabla insertamos este comando:
+%\hyperlink{RE1.1:inicio}{\pageref*{RE1.1:inicio}}-\hyperlink{RE1.1:fin}{\pageref*{RE1.1:fin}}
+%
+% Opción 2) el desarrollo del concepto está en una o varias páginas no consecutivas
+% Colocamos  \label{RE1.1:n}, n=1,2,..., cada vez que comienze un fragmento que desarrolla el concepto 1.1
+% Insertamos en la tabla un comando \hyperlink por cada fragmento (se da ejemplo para dos gragmentos):
+% \hyperlink{RE1.1:1}{\pageref*{RE1.1:1}}, \hyperlink{RE1.1:2}{\pageref*{RE1.1:2}}
+}
+
+\fila{1.6cm}
+{\ind1.2. Constraints (standards, codes, needs,\newline
+\ind\ind requirements \& specifications)}
+{\ind1.2. Toma en consideración de los condicionantes\newline
+\ind\ind (normas técnicas y regulación, necesidades,\newline
+\ind\ind requisitos y especificaciones)}
+{S}
+{%
+\pageref{RE1.2:inicio}--\pageref{RE1.2:fin},\newline
+\pageref{RE1.2:limitaciones-inicio}--%
+\pageref{RE1.2:limitaciones-fin}
+}
+
+\fila{0.6cm}
+{\ind1.3. Setting of goals}
+{\ind1.3. Establecimiento de objetivos}
+{S}
+{\pageref{RE1.3:1}}
+
+%------------------------------------------------
+% 2. FORMULAR
+%------------------------------------------------
+
+\fila{0.6cm}
+{2. FORMULATE:}
+{2. FORMULAR:}
+{}{}
+
+\fila{0.6cm}
+{\ind2.1. Creative solution generation (analysis)}
+{\ind2.1. Generación de soluciones creativas (análisis)}
+{S}
+{\pageref{RE2.1:inicio}--\pageref{RE2.1:fin}}
+
+\fila{1.2cm}
+{\ind2.2. Evaluation of multiple solutions and\newline
+\ind\ind decision-making (synthesis)}
+{\ind2.2. Evaluación de múltiples soluciones y toma de\newline
+\ind\ind decisiones (síntesis)}
+{S}
+{%
+\pageref{RE2.2:1},
+\pageref{RE2.2:2},
+\pageref{RE2.2:3}
+}
+
+%------------------------------------------------
+% 3. RESOLVER
+%------------------------------------------------
+
+\fila{0.6cm}
+{3. SOLVE:}
+{3. RESOLVER:}
+{}{}
+
+\fila{0.6cm}
+{\ind3.1. Fulfilment of goals}
+{\ind3.1. Evaluación del cumplimiento de objetivos}
+{S}
+{\pageref{RE3.1:1}}
+
+\pie{1.2cm}
+{\ind3.2. Overall impact and significance\newline
+\ind\ind (contributions and practical recommendations)}
+{\ind3.2. Evaluación del impacto global y alcance\newline
+\ind\ind (contribuciones y recomendaciones prácticas)}
+{S}
+{%
+\pageref{RE3.2:inicio}--\pageref{RE3.2:fin},\newline
+\pageref{RE3.2:ods-inicio}--\pageref{RE3.2:ods-fin}
+}
+
+\end{tablaRE}
+\end{landscape}
+%----------------- FIN RESUMEN EJECUTIVO-------------------------------------

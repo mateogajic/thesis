@@ -1,0 +1,175 @@
+\phantomsection\label{RE3.2:inicio}
+
+This chapter interprets the results of \cref{ch:results} and discusses their
+scope. First, \cref{sec:disc-interpretation} examines the physical meaning of
+the optimization results. The comparison in \cref{sec:disc-sota} then places
+the calculated \gls{ee} alongside representative simulated and experimental
+values reported for other single-photon sources. Finally,
+\cref{sec:disc-limitations} identifies the assumptions and uncertainties that
+must be considered when relating the numerical results to a fabricated
+device.
+
+% =====================================================================
+\section{Interpretation of the optimization results}
+\label{sec:disc-interpretation}
+% =====================================================================
+
+The single-parameter sweeps produced a bullseye geometry with an \gls{ee} of
+\SI{26.16}{\percent} at $\lambda=\SI{1550}{\nano\meter}$ and a collection
+\gls{na} of 0.4. Accounting for the coupling between selected pairs of
+parameters increased this value to \SI{34.47}{\percent}. The improvement of
+$8.31$ percentage points shows that the geometrical parameters cannot be
+optimized independently. In particular, the $P\times\mathrm{FF}$ and
+$ED\times z_{\mathrm{QD}}$ maps show that modifying one parameter shifts the
+response associated with the other. The paired sweeps therefore provide a
+better design than a strictly sequential search, although they do not explore
+the complete multidimensional parameter space.
+
+The introduction of the \gls{dbr} produced the largest improvement in the
+optimization process, raising the \gls{ee} from \SI{34.47}{\percent} to
+\SI{51.04}{\percent}. The reflector redirects part of the power initially
+emitted towards the substrate and allows it to interfere with the upward
+field. Its effect depends not only on its reflectivity but also on the phase
+accumulated between the emitter, the bullseye and the multilayer stack. This
+explains why the spacer height and the individual layer thicknesses had to be
+optimized as part of the complete structure rather than selected solely from
+the quarter-wave condition.
+
+The final result represents an increase of $24.88$ percentage points relative to the single-parameter configuration and of $16.57$ percentage points relative to the bullseye without the \gls{dbr}. The bullseye and the reflector therefore perform complementary functions: the bullseye controls the lateral out-coupling and shapes the radiation pattern, whereas the \gls{dbr} improves the vertical redistribution of the emitted power.
+
+The maximum calculated \gls{ee} occurs close to $\lambda=\SI{1570}{\nano\meter}$, where it reaches approximately \SI{56.25}{\percent}, while the design retains \SI{51.04}{\percent} at the target wavelength of \SI{1550}{\nano\meter}. The response is therefore not restricted to a single exact wavelength. Similarly, the dependence on the collection \gls{na} indicates how much of the upward-directed power is concentrated within the acceptance cone of the collection optics.
+
+% =====================================================================
+\newpage
+\section{Comparison with the state of the art}
+\label{sec:disc-sota}
+% =====================================================================
+
+\subsection{Positioning of the \ce{GaSb}/\ce{AlGaSb} platform}
+
+The principal advantage of the material platform considered here is that \ce{GaSb}-based \glspl{qd} can emit directly in the telecommunications C-band. This avoids the need to translate shorter-wavelength photons to \SI{1550}{\nano\meter} through an additional frequency-conversion stage. The local-droplet-etching route discussed in \cref{subsec:lde-mechanism} also allows the formation of strain-free \glspl{qd} without a wetting layer \cite{chellu_highly_2021,michl_strainfree_2023a,leguayUnveilingElectronicStructure2024}.
+These characteristics make the platform relevant for telecom-band quantum photonic devices.
+
+The material choice does not, however, guarantee a bright or high-quality single-photon source by itself. The final performance also depends on the internal quantum efficiency, spectral stability, photon coherence and the spatial and spectral alignment between the emitter and the photonic structure. These properties are not calculated by the electromagnetic model used in this work. The present results should therefore be interpreted as a design study of the extraction provided by the bullseye--\gls{dbr} structure, not as a complete prediction of source brightness, purity or indistinguishability.
+
+In addition, experimentally characterized telecom-band devices based on \ce{InAs}/\ce{InP} are more established than equivalent \ce{GaSb}/\ce{AlGaSb} bullseye devices \cite{holewaHighThroughputQuantumPhotonic2024,sittigThinfilmInGaAsMetamorphic2022}. The comparison below consequently serves to position the calculated extraction performance, while the actual advantages and limitations of the \ce{GaSb}/\ce{AlGaSb} platform must ultimately be established experimentally.
+
+\subsection{Quantitative benchmark against the literature}
+
+The values in \cref{tab:sota} were selected to provide two complementary comparisons. The \ce{InAs}/\ce{GaAs} bullseye result provides an experimental benchmark at the same collection \gls{na}, although at a shorter wavelength. The \ce{InAs}/\ce{InP} device provides both simulated and experimental values for a circular Bragg grating operating at \SI{1550}{\nano\meter}.
+
+
+\begin{table}[htb]
+    \centering
+    \small
+    \begin{tabular}{@{}p{2.8cm}p{5cm}ccc@{}}
+        \toprule
+        Platform & Structure and result & $\lambda$ (nm) &
+        \acrshort{ee} (\%) & \acrshort{na} \\
+        \midrule
+        \ce{GaSb}/\ce{AlGaSb}
+        & bullseye, simulated & 1550 & 34.47 & 0.40 \\
+
+        \ce{GaSb}/\ce{AlGaSb}
+        & bullseye + \gls{dbr}, simulated & 1550 & 51.04 & 0.40 \\
+
+        \ce{InAs}/\ce{GaAs}
+        & Bullseye, simulated
+        \cite{ainooPerezDisenoOptimizacion2025} & 950 & $\sim50$ & 0.40 \\
+
+        \ce{InAs}/\ce{GaAs}
+        & Bullseye + \gls{dbr}, simulated
+        \cite{ainooPerezDisenoOptimizacion2025} & 950 & $\sim75$ & 0.40 \\
+
+
+        \ce{InAs}/\ce{GaAs}
+        & bullseye, experimental
+        \cite{sapienzaNanoscaleOpticalPositioning2015} & 907 & $48.5\pm5.0$ & 0.40 \\
+
+        \ce{InAs}/\ce{InP}
+        & Circular grating, simulated
+        \cite{holewaHighThroughputQuantumPhotonic2024} & 1550 & $\sim62$ & 0.40 \\
+
+        \ce{InAs}/\ce{InP}
+        & Circular grating, experimental
+        \cite{holewaHighThroughputQuantumPhotonic2024} & 1550 & $16.6\pm2.7$ & 0.40 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Representative extraction efficiencies reported for
+    circular-grating single-photon sources. Simulated and experimental values
+    are identified explicitly because they are not directly equivalent.}
+    \label{tab:sota}
+\end{table}
+
+The final calculated value of \SI{51.04}{\percent} is close to the
+\SI{48.5\pm5.0}{\percent} measured for the
+\ce{InAs}/\ce{GaAs} bullseye \cite{sapienzaNanoscaleOpticalPositioning2015}. This numerical agreement shows that the proposed
+geometry reaches a relevant range of extraction efficiency, but it does not
+demonstrate superior performance: the two devices operate at different
+wavelengths, and the value obtained in this work does not include fabrication
+errors, emitter misalignment or non-radiative losses.
+
+The telecom-band \ce{InAs}/\ce{InP} device provides a more direct spectral
+comparison. Its predicted \gls{ee} of approximately \SI{62}{\percent} exceeds
+the \SI{51.04}{\percent} obtained here, whereas its measured value is
+\SI{16.6\pm2.7}{\percent}. The difference between the simulated and measured
+values illustrates why the result of this work should be treated as a
+numerical design target rather than an expected experimental efficiency.
+Nevertheless, it suggests that the proposed \ce{GaSb}-based structure could
+provide competitive extraction if its geometrical tolerances and
+emitter--structure alignment can be controlled during fabrication.
+
+% =====================================================================
+\section{Limitations and sources of uncertainty}
+\label{sec:disc-limitations}
+\phantomsection\label{RE1.2:limitaciones-inicio}
+
+% =====================================================================
+
+The values reported in \cref{ch:results} were obtained using a specific
+simulation procedure and an idealized geometry. Their interpretation is
+therefore limited by the optimization strategy, the numerical model, the
+description of the emitter and the differences expected between the nominal
+and fabricated structures.
+
+\subsection{Methodological and numerical limitations}
+
+The optimization began with sequential one-dimensional sweeps and was then refined using selected two-dimensional maps. This approach identifies the most evident pairwise couplings but does not guarantee the global optimum of the complete parameter space. Couplings involving three or more parameters remain unexplored, and the order in which the reference geometry was updated may influence the final configuration. The resulting geometry should therefore be understood as the best configuration identified by the adopted optimization procedure, rather than as a demonstrated global optimum.
+
+The same spatial mesh, simulation domain and \gls{pml} configuration were used throughout the optimization, providing a consistent basis for comparing the different geometries. The mesh was selected to resolve the wavelength inside the highest-index material and the relevant geometrical features. As a final verification step, a systematic convergence study with progressively finer meshes could be performed to quantify the remaining numerical uncertainty and determine whether the optimal dimensions require further refinement.
+
+\subsection{Physical limitations of the source model}
+
+The \gls{qd} is represented as a classical oscillating point dipole. This is an appropriate model for calculating the redistribution and collection of the emitted electromagnetic power because the dimensions of the emitter are much smaller than the emission wavelength. It does not, however, describe the internal quantum efficiency, excitonic fine structure, phonon sidebands, spectral diffusion, charge noise, dephasing or the excitation and carrier relaxation processes of the emitter. It therefore cannot predict $g^{(2)}(0)$, photon indistinguishability or the absolute probability of generating a photon after each excitation pulse.
+
+The simulations also assume a centered \gls{qd} with a fixed in-plane dipole orientation and a prescribed emission wavelength. Real emitters exhibit variations in position, transition energy and dipole orientation. These variations can change the coupling to the bullseye mode and modify both the \gls{ee} and the radiation pattern. In particular, the tolerance to a lateral displacement of the \gls{qd} has not yet been quantified for the final geometry.
+
+\subsection{Fabrication-related sources of uncertainty}
+
+The simulated structure has exact layer thicknesses, perfectly concentric
+rings, vertical and smooth sidewalls, and a precisely positioned emitter. A
+fabricated device will deviate from these assumptions. Errors in $P$,
+$\mathrm{FF}$, $D_c$ and $ED$ shift the bullseye response, while deviations
+in the \ce{GaSb} and \ce{AlSb} layer thicknesses modify the spectral position
+and reflection phase of the \gls{dbr}. Because the reflector and bullseye are
+optimized jointly, the accumulation of these deviations can disturb their
+relative phase at the target wavelength.
+
+The absence of a dedicated etch-stop layer makes the final etching depth
+sensitive to the calibrated etch rate and process duration. Sidewall taper,
+critical-dimension bias and surface roughness introduce deviations from the
+nominal grating profile and additional scattering losses. The oxidation of
+exposed \ce{AlSb} or Al-rich surfaces may further modify the optical response
+near the etched regions.
+
+Emitter placement is another important source of uncertainty. The
+local-droplet-etching process introduces a distribution of nanohole sizes and
+\gls{qd} emission wavelengths, while the subsequent bullseye fabrication
+introduces a finite alignment error with respect to the selected emitter.
+The deterministic route described in \cref{subsec:positioning} can reduce
+this error, but its effect on the final \gls{ee} must be evaluated through a
+dedicated lateral-position sweep.
+
+These limitations mean that \SI{51.04}{\percent} should be interpreted as a numerical design target for the idealized structure, not as a prediction of the efficiency that will necessarily be measured after fabrication. Experimental characterization is required to determine how closely a fabricated device can approach this value. These tasks are included in the future work discussed in \cref{ch:conclusion}.
+
+\phantomsection\label{RE1.2:limitaciones-fin}
